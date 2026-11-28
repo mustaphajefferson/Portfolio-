@@ -2251,10 +2251,10 @@ a.vc__th{display:grid}
     { slug: 'uma', title: 'UMA', cat: 'campagne de communication', img: 'img/thumbs/uma.webp' },
     { slug: 'meduse', title: 'Méduse', cat: 'motion design', img: 'img/thumbs/meduse.webp' },
     { slug: 'sea-shepherd', title: 'Sea Shepherd', cat: 'campagne print', img: 'img/thumbs/sea-shepherd.webp' },
-    { slug: 'reels', title: 'Neuf-seizièmes', cat: 'vidéo verticale', img: 'img/thumbs/reels.webp', portrait: true },
+    { slug: 'scrap', title: 'SCRAP', cat: 'app mobile · expérience immersive', img: 'img/thumbs/scrap.webp' },
     { slug: 'le-corbusier', title: 'Pierre figée', cat: 'édition · risographie', img: 'img/thumbs/le-corbusier.webp' },
-    { slug: 'graphisme', title: 'Défense d’afficher', cat: 'affiches & typographie', img: 'img/thumbs/graphisme.webp' },
-    { slug: 'la-calle-ma-dit', title: 'La Calle m’a dit', cat: 'montage vidéo', img: 'img/thumbs/la-calle-ma-dit.webp' }
+    { slug: 'reels', title: 'Neuf-seizièmes', cat: 'vidéo verticale', img: 'img/thumbs/reels.webp', portrait: true },
+    { slug: 'graphisme', title: 'Défense d’afficher', cat: 'affiches & typographie', img: 'img/thumbs/graphisme.webp' }
   ];
   const N = PJ_CARDS.length;
   const projects = PJ_CARDS.map((p) => ({ ...p }));
@@ -3781,6 +3781,59 @@ a.vc__th{display:grid}
         ] }
       ]
     },
+    'scrap': {
+      title: 'SCRAP', kicker: 'app mobile & site vitrine',
+      coverMedia: { kind: 'image', ar: '16/10', img: 'img/scrap/scrap-vitrine-accueil-s.webp', big: 'img/scrap/scrap-vitrine-accueil-l.webp', cap: '« Ta ville en morceaux. » L’accueil du site vitrine : les affiches s’attrapent et se lancent.' },
+      lead: [
+        "**SCRAP** est une application qui fait sortir les gens dans leur quartier. Les **affiches de la rue** deviennent des **collections à compléter** : on en capture une avec son téléphone, elle devient un **scrap**, numéroté selon le nombre de personnes qui l’ont trouvée avant nous.",
+        "Projet mené **en binôme** pendant le workshop « Expériences immersives » du Mastère Direction Artistique de LISAA, sur le thème de la **ville en réalité augmentée**. La consigne : une expérience qui **sort de l’écran**. Ici, le téléphone n’est qu’un prétexte : tout se passe dans la rue."
+      ],
+      meta: [['contexte', 'Workshop LISAA · en binôme'], ['rôle', 'Concept, UX/UI et prototype codé'], ['supports', 'App mobile · site vitrine']],
+      cols: [
+        ['Capturer la rue', "On vise une affiche : le viseur se verrouille tout seul sur ses quatre coins, et elle devient un **scrap**. Son numéro dit sa **rareté** : les cinq premiers à la capturer ont un scrap **mythique**. Une affiche croisée tous les jours devient une trouvaille."],
+        ['Coller, collectionner', "Chaque scrap se colle sur un **scrapbook** personnel, façon moodboard : on le déplace, on le **scotche**, on le **déchire**, on change le papier du fond. Les scraps se rangent aussi en **douze collections**. Quand il en manque un, la **carte** montre où aller le chercher. Une collection complète s’ouvre comme un **pack** et donne un scrap exclusif."],
+        ['Une app qui fait sortir', "Le but n’est pas de garder les gens sur leur téléphone, mais de les **faire marcher**. Pas de rappel culpabilisant, une position qui ne quitte pas le téléphone, un scrapbook privé par défaut : on photographie des affiches, **jamais des gens**. Certaines affiches sont même **vivantes** : l’app reconnaît leur version animée et la joue, sans jamais en faire la publicité."]
+      ],
+      stats: [],
+      media: [
+        { row: true, kind: 'image', ar: '16/10', items: [
+          { img: 'img/scrap/scrap-vitrine-viseur-s.webp', big: 'img/scrap/scrap-vitrine-viseur-l.webp', t: 'Le viseur', s: 'il se verrouille sur l’affiche' },
+          { img: 'img/scrap/scrap-vitrine-capture-s.webp', big: 'img/scrap/scrap-vitrine-capture-l.webp', t: 'La capture', s: 'le papier se décolle du mur, numéroté et tamponné' }
+        ] },
+        { kind: 'image', ar: '16/10', img: 'img/scrap/scrap-vitrine-rarete-s.webp', big: 'img/scrap/scrap-vitrine-rarete-l.webp', cap: 'Le numéro dit la rareté : mythique, rare, peu vue, commune' },
+        { text: true, cls: 'lft', paras: [
+          "Sur ordinateur et tablette, l’adresse de l’app ouvre un **site vitrine**. On découvre le concept en faisant défiler, et surtout on l’**essaie** : attraper les affiches, en capturer une, déchirer un scrap, ouvrir un pack.",
+          "Tout est pensé en **animation** : la page se déchire à l’ouverture, les affiches se décollent du mur, la carte se dessine au défilement. Sur téléphone, la même adresse ouvre directement l’app."
+        ] },
+        { kind: 'image', ar: '16/10', img: 'img/scrap/scrap-vitrine-scrapbook-s.webp', big: 'img/scrap/scrap-vitrine-scrapbook-l.webp', cap: 'Le scrapbook, à essayer sur le site : déplacer, scotcher, déchirer, changer de fond' },
+        { row: true, kind: 'image', ar: '16/10', items: [
+          { img: 'img/scrap/scrap-vitrine-collections-s.webp', big: 'img/scrap/scrap-vitrine-collections-l.webp', t: 'Douze collections', s: 'il manque un scrap aux Concerts' },
+          { img: 'img/scrap/scrap-vitrine-pack-s.webp', big: 'img/scrap/scrap-vitrine-pack-l.webp', t: 'Le pack', s: 'on tire la languette, le scrap exclusif sort' }
+        ] },
+        { kind: 'image', ar: '16/10', img: 'img/scrap/scrap-vitrine-carte-s.webp', big: 'img/scrap/scrap-vitrine-carte-l.webp', cap: 'La carte de Belleville : les scraps repérés et le chemin à pied jusqu’au dernier' },
+        { row: true, kind: 'image', ar: '16/10', items: [
+          { img: 'img/scrap/scrap-vitrine-vivante-colle-fraiche-s.webp', big: 'img/scrap/scrap-vitrine-vivante-colle-fraiche-l.webp', t: 'Affiche vivante', s: 'elle bouge avec la souris' },
+          { img: 'img/scrap/scrap-vitrine-vivante-terrain-vague-s.webp', big: 'img/scrap/scrap-vitrine-vivante-terrain-vague-l.webp', t: 'Affiche vivante', s: 'elle se secoue au clic' }
+        ] },
+        { text: true, cls: 'lft', paras: [
+          "Un prototype **codé et testable** sur téléphone : vraie caméra, carte de Belleville, et un compte de démo déjà rempli pour la présentation.",
+          "58 écrans, du lancement aux réglages, sur le **design system** de l’équipe : la typo Inter, un seul rouge pour l’action, une grille apparente en fond."
+        ] },
+        { row: true, kind: 'image', ar: '390/844', items: [
+          { img: 'img/scrap/scrap-app-01-accueil-s.webp', big: 'img/scrap/scrap-app-01-accueil-l.webp', t: 'Accueil', s: '' },
+          { img: 'img/scrap/scrap-app-13-carte-s.webp', big: 'img/scrap/scrap-app-13-carte-l.webp', t: 'Carte', s: '' },
+          { img: 'img/scrap/scrap-app-19-affiche-vivante-s.webp', big: 'img/scrap/scrap-app-19-affiche-vivante-l.webp', t: 'Affiche vivante', s: '' },
+          { img: 'img/scrap/scrap-app-21-scrap-capture-s.webp', big: 'img/scrap/scrap-app-21-scrap-capture-l.webp', t: 'Scrap capturé', s: '' }
+        ] },
+        { row: true, kind: 'image', ar: '390/844', items: [
+          { img: 'img/scrap/scrap-app-24-scrapbook-s.webp', big: 'img/scrap/scrap-app-24-scrapbook-l.webp', t: 'Scrapbook', s: '' },
+          { img: 'img/scrap/scrap-app-28-collection-s.webp', big: 'img/scrap/scrap-app-28-collection-l.webp', t: 'Ma collection', s: '' },
+          { img: 'img/scrap/scrap-app-31-concerts-s.webp', big: 'img/scrap/scrap-app-31-concerts-l.webp', t: 'Concerts', s: '7/8' },
+          { img: 'img/scrap/scrap-app-32-pack-s.webp', big: 'img/scrap/scrap-app-32-pack-l.webp', t: 'Le pack', s: '' }
+        ] },
+        { kind: 'image', ar: '16/10', img: 'img/scrap/scrap-vitrine-fin-s.webp', big: 'img/scrap/scrap-vitrine-fin-l.webp', cap: 'La fin du site : télécharger l’app, ou scanner le QR code avec son téléphone' }
+      ]
+    },
     'reels': {
       title: 'Neuf-seizièmes', kicker: 'reels · vidéo verticale', coverFx: 'vend',
       /* Les reels du distributeur : c = code de la spirale, t = titre, yt = identifiant YouTube ; d = durée et poster = image de couverture (facultatifs) */
@@ -3835,27 +3888,6 @@ a.vc__th{display:grid}
           { g: 'essais', img: 'img/typo/deformation-s.webp', big: 'img/typo/deformation-l.webp', t: 'Déformation', s: 'lettres étirées en mouvement' },
           { g: 'essais', img: 'img/typo/paroles-s.webp', big: 'img/typo/paroles-l.webp', t: 'Paroles à l’écran', s: 'texte calé sur le son' },
           { g: 'Kekra', img: 'img/typo/putain-de-salaire-s.webp', big: 'img/typo/putain-de-salaire-l.webp', t: 'Putain de salaire', s: 'Kekra · annonce de sortie' }
-        ] }
-      ]
-    },
-    'la-calle-ma-dit': {
-      title: 'La Calle m’a dit', kicker: 'montage vidéo',
-      coverMedia: { kind: 'vidéo', ar: '16/9', yt: 'SXA5eXyBwDc', poster: 'img/calle/calle-titre2-s.webp', cap: 'La Calle m’a dit : la session d’enregistrement, montée et habillée' },
-      lead: [
-        "**La Calle m’a dit** est un collectif qui parle de **rap** sur les réseaux sociaux. Pour la vidéo d’une **session d’enregistrement**, ils m’ont confié leurs rushs.",
-        "J’ai réalisé tout le **montage**, et créé l’**habillage graphique** et les **textes à l’écran**, du titre d’ouverture au générique."
-      ],
-      meta: [['rôle', 'Montage et habillage graphique'], ['client', 'La Calle m’a dit · collectif rap'], ['livrable', 'Vidéo de session']],
-      cols: [
-        ['Du rush au montage', "À partir des **rushs bruts** de la session, j’ai construit le montage : choisir les **angles**, caler les coupes sur le **flow**, garder l’**énergie** du studio du premier au dernier couplet."],
-        ['L’habillage', "Titres, textes et éléments **graphiques** : j’ai créé l’habillage de la vidéo pour lui donner une **identité** propre, cohérente avec l’univers du collectif."]
-      ],
-      stats: [],
-      media: [
-        /* Captures de la vidéo : le graphisme et les textes */
-        { row: true, title: 'L’habillage', intro: 'Des titres en lettres gothiques, une image VHS qui bave et un générique façon cassette : l’habillage créé pour la session.', kind: 'image', ar: '16/9', items: [
-          { img: 'img/calle/calle-titre-s.webp', big: 'img/calle/calle-titre-l.webp', zar: '3024/1664', t: 'Le titre', s: 'l’ouverture, en VHS' },
-          { img: 'img/calle/calle-generique-s.webp', big: 'img/calle/calle-generique-l.webp', zar: '3024/1664', t: 'Le générique', s: 'toute l’équipe de la session' }
         ] }
       ]
     },
