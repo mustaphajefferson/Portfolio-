@@ -1276,7 +1276,7 @@ body.is-mob .sq__mark{font-size:25vw}
 body.is-mob .sq__tag{top:calc(47% + 12vw)}
 body.is-mob .sq__how{display:none}
 .sq__how{white-space:nowrap}
-.pp-wrap,.skp,.rr,.vv,.sv{grid-column:1 / -1;display:flex;flex-direction:column;gap:clamp(22px,3vw,36px)}
+.pp-wrap,.skp,.rr,.vv,.sv,.pn{grid-column:1 / -1;display:flex;flex-direction:column;gap:clamp(22px,3vw,36px)}
 .pp{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(16px,3vw,48px);align-items:start}
 .pp__it{margin:0;display:flex;flex-direction:column;gap:14px;align-items:center;min-width:0}
 .pp__it .rl,.vv__fig .rl{display:flex;flex-direction:column;gap:3px;color:var(--fg);align-self:stretch;max-width:300px;margin-inline:auto;width:100%}
@@ -1329,6 +1329,22 @@ body.is-mob .sq__how{display:none}
 .rr__it:nth-child(3) figcaption b::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--fg)}
 .rr__it:nth-child(4) figcaption b::before{display:none}
 .rr__it figcaption span{font-size:13px;opacity:.7}
+.tr{grid-column:1 / -1;display:flex;flex-direction:column;gap:clamp(18px,2.4vw,28px)}
+.tr__f{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#111}
+.tr__f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#111}
+.tr__ph{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background-color:#111;background-image:linear-gradient(to right,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);background-size:96px 100%,100% 24px}
+.tr__mark{position:absolute;left:clamp(18px,3vw,40px);top:clamp(14px,2.4vw,32px);display:flex;align-items:flex-end;gap:.06em;font-family:Inter,var(--sans);font-weight:800;font-size:clamp(18px,2vw,28px);letter-spacing:-.05em;line-height:.8}
+.tr__mark i{display:block;width:.18em;height:.18em;background:#f00}
+.tr__play{width:clamp(64px,7vw,96px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);position:relative}
+.tr__play::after{content:"";position:absolute;left:54%;top:50%;translate:-50% -50%;border-style:solid;border-width:.9em 0 .9em 1.45em;border-color:transparent transparent transparent #fff;font-size:clamp(11px,1.1vw,15px)}
+.tr__lbl{position:absolute;left:50%;bottom:clamp(16px,2.4vw,30px);translate:-50% 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);white-space:nowrap}
+.spk{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(246,244,238,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s}
+.spk.is-on{opacity:1;pointer-events:auto}
+.spk__box{width:calc(420px * var(--k,1));height:calc(780px * var(--k,1));position:relative}
+.spk__box iframe{position:absolute;left:0;top:0;width:420px;height:780px;border:0;background:transparent;transform:scale(var(--k,1));transform-origin:0 0}
+.spk__btns{display:flex;gap:10px}
+.spk__btns button{font:inherit;font-size:13px;padding:10px 18px;border-radius:999px;border:1px solid #111;background:transparent;color:#111;cursor:pointer}
+.spk__btns button:hover{background:#111;color:#fff}
 .vv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(24px,5vw,90px);align-items:center}
 .vv__txt{display:flex;flex-direction:column;gap:16px;max-width:46ch}
 .vv__txt p,.sv__txt p{margin:0;font-size:16px;line-height:1.6}
@@ -3901,6 +3917,8 @@ a.vc__th{display:grid}
       ],
       stats: [],
       media: [
+        /* Le trailer : mp4 = la vidéo horizontale (vide = emplacement réservé), poster = image avant lecture */
+        { trailer: true, title: 'Le trailer', mp4: '', poster: '', ar: '16/9' },
         /* Téléphones : img = écran (390:844) */
         { phones: true, title: 'Sortir, capturer', intro: 'La **carte** montre les affiches autour de soi et ce qu’il manque à ses collections. On s’approche, on vise : le scrap arrive, numéroté et tamponné.', items: [
           { img: 'img/scrap/scrap-app-01-accueil-l.webp', t: 'Accueil', s: 'les affiches du quartier' },
@@ -3908,10 +3926,10 @@ a.vc__th{display:grid}
           { img: 'img/scrap/scrap-app-21-scrap-capture-l.webp', t: 'Scrap capturé', s: 'N° 003, mythique' }
         ] },
         /* Le scrap : la vraie scène de l'app (scrap/app.html), s = l'affiche */
-        { scrapCard: true, title: 'Un scrap', intro: 'La vraie scène de l’app. Bougez la souris pour l’incliner, cliquez dessus pour la retourner.', src: 'scrap/app.html?m=scrap&s=maldeojo', alt: 'Le scrap Mal de Ojo, à incliner et retourner', notes: [
-          ['N° 004', 'Le **rang** : trois personnes l’ont capturée avant. Parmi les cinq premiers, il est **mythique**.'],
-          ['Street art', 'L’**onglet** de sa collection, ici 2 scraps sur 12.'],
-          ['Paris 20e · 13.11.26', 'Le **tampon** : où et quand.'],
+        { scrapCard: true, src: 'scrap/app.html?m=scrap&s=viudas', alt: 'Le scrap Viudas Negras, à incliner et retourner', notes: [
+          ['N° 027', 'Le **rang** : 26 personnes l’ont capturée avant. Elle reste **peu vue**.'],
+          ['Concerts', 'L’**onglet** de sa collection.'],
+          ['Paris 11e · 09.11.26', 'Le **tampon** : où et quand.'],
           ['Au verso', 'La **fiche** : artiste, lieu, heure, tags, rareté, et combien de personnes l’ont trouvée.']
         ] },
         /* La rareté : quatre scraps, du plus rare au plus courant */
@@ -3928,7 +3946,7 @@ a.vc__th{display:grid}
         ] },
         /* Les panneaux à essayer : la version tablette du scrapbook et des collections */
         { panel: true, title: 'Ton scrapbook, ta façon', intro: 'Les scraps se collent sur un carnet, façon **moodboard**. Essayez : attrapez-les, **scotchez**-les, **déchirez**-les en traçant un trait, changez le **papier du fond**.', src: 'scrap/vitrine/embed.html?m=scrapbook', h: 'min(80vh, 720px)', hm: '560px' },
-        { panel: true, title: 'Compléter une collection', intro: 'Il manque un scrap aux **Concerts** : capturez-le. La collection se termine et l’app joue sa fin : le **pack** à ouvrir en tirant la languette, puis la **carte exclusive** holographique, qui réagit à la souris.', src: 'scrap/vitrine/embed.html?m=collections', h: '520px', hm: '600px' },
+        { panel: true, title: 'Compléter une collection', intro: 'Il manque un scrap aux **Concerts** : capturez-le. La collection se termine et l’app joue sa fin : le **pack** à ouvrir en tirant la languette, en grand, puis la **carte exclusive** holographique, qui réagit à la souris.', src: 'scrap/vitrine/embed.html?m=collections', h: '520px', hm: '600px' },
         /* Le site vitrine : une seule image, dans son navigateur, et le lien pour l'essayer */
         { site: true, title: 'Le site vitrine', img: 'img/scrap/scrap-vitrine-accueil-s.webp', big: 'img/scrap/scrap-vitrine-accueil-l.webp', url: 'mustaphajefferson.github.io/experience-immersive', href: 'https://mustaphajefferson.github.io/experience-immersive/', paras: [
           "Sur ordinateur, l’adresse de l’app ouvre un **site vitrine** qui explique le concept au défilement et le fait **essayer** : attraper les affiches, en capturer une, déchirer un scrap, ouvrir un pack.",
@@ -4153,6 +4171,7 @@ a.vc__th{display:grid}
       if (m.vivante) return VV_HTML(m);
       if (m.site) return SV_HTML(m);
       if (m.panel) return PN_HTML(m);
+      if (m.trailer) return TR_HTML(m);
       if (m.monitor) return MO_HTML(m);
       if (m.text) return `<div class="pj-text ab-reveal ${m.cls}">${m.title ? `<h3 class="cr__h">${esc(m.title)}</h3>` : ''}${m.paras.map((x) => `<p>${md(x)}</p>`).join('')}</div>`;
       if (m.carousel) {
@@ -5146,7 +5165,7 @@ a.vc__th{display:grid}
   const PP_HTML = (m) => `<section class="pp-wrap ab-reveal ${m.cls || ''}"><div class="sec-hd"><h3 class="cr__h">${esc(m.title)}</h3>${m.intro ? `<p class="sec-intro">${md(m.intro)}</p>` : ''}</div><div class="pp" style="--n:${m.items.length}">${m.items.map(PP_ITEM).join('')}</div></section>`;
 
   /* Le scrap : la vraie scène de l'app dans un cadre ; le bouton la retourne */
-  const SK_HTML = (m) => `<section class="skp ab-reveal"><div class="sec-hd"><h3 class="cr__h">${esc(m.title)}</h3>${m.intro ? `<p class="sec-intro">${md(m.intro)}</p>` : ''}</div>
+  const SK_HTML = (m) => `<section class="skp ab-reveal">${m.title ? `<div class="sec-hd"><h3 class="cr__h">${esc(m.title)}</h3>${m.intro ? `<p class="sec-intro">${md(m.intro)}</p>` : ''}</div>` : ''}
     <div class="skp__body"><div class="skp__app"><iframe src="${esc(m.src)}" title="${esc(m.alt)}" loading="lazy" allow="accelerometer; gyroscope"></iframe></div>
     <div class="skp__side"><ol class="skp__notes">${m.notes.map(([k, x]) => `<li><b>${esc(k)}</b><span>${md(x)}</span></li>`).join('')}</ol><button type="button" class="skp__btn" data-a="flip">retourner le scrap</button></div></div></section>`;
   function initSk(el) {
@@ -5181,6 +5200,43 @@ a.vc__th{display:grid}
   /* L'affiche vivante : le panneau de la vitrine, capturé puis réveillé */
   const VV_HTML = (m) => `<section class="vv ab-reveal"><div class="vv__txt"><h3 class="cr__h">${esc(m.title)}</h3>${m.paras.map((x) => `<p>${md(x)}</p>`).join('')}</div>
     <div class="vv__f"><iframe src="${esc(m.src)}" title="${esc(m.title)}" loading="lazy"></iframe></div></section>`;
+
+  /* Le trailer : la vidéo horizontale, ou son emplacement tant qu'elle n'existe pas */
+  const TR_HTML = (m) => `<section class="tr ab-reveal"><div class="sec-hd"><h3 class="cr__h">${esc(m.title)}</h3></div>
+    <div class="tr__f" style="aspect-ratio:${m.ar || '16/9'}">${m.mp4
+      ? `<video src="${esc(m.mp4)}"${m.poster ? ` poster="${esc(m.poster)}"` : ''} controls playsinline preload="metadata"></video>`
+      : `<div class="tr__ph" aria-label="Trailer à venir"><span class="tr__mark">SCRAP<i></i></span><span class="tr__play" aria-hidden="true"></span><span class="tr__lbl">Trailer · bientôt</span></div>`}</div></section>`;
+
+  /* Le pack en grand : le panneau des collections demande l'écran de l'app par-dessus la page */
+  const SPK = { el: null, src: null };
+  function packOpen(source) {
+    SPK.src = source;
+    if (!SPK.el) {
+      SPK.el = document.createElement('div');
+      SPK.el.className = 'spk';
+      SPK.el.innerHTML = `<div class="spk__box"><iframe title="Ouvrir le pack de la collection Concerts" allow="accelerometer; gyroscope"></iframe></div>
+        <div class="spk__btns"><button type="button" data-k="again">rejouer</button><button type="button" data-k="close">fermer</button></div>`;
+      document.body.appendChild(SPK.el);
+      SPK.el.addEventListener('click', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (k === 'close' || e.target === SPK.el) packClose(); if (k === 'again') packLoad(); });
+      window.addEventListener('resize', packFit);
+    }
+    packLoad(); packFit();
+    requestAnimationFrame(() => SPK.el.classList.add('is-on'));
+  }
+  function packLoad() { SPK.el.querySelector('iframe').src = 'scrap/app.html?m=pack&t=' + Date.now(); }
+  function packFit() { if (SPK.el) SPK.el.style.setProperty('--k', Math.min((innerHeight - 90) / 780, (innerWidth - 24) / 420, 1.4).toFixed(3)); }
+  function packClose() {
+    if (!SPK.el || !SPK.el.classList.contains('is-on')) return;
+    SPK.el.classList.remove('is-on');
+    setTimeout(() => { if (SPK.el) SPK.el.querySelector('iframe').src = 'about:blank'; }, 400);
+    // le panneau des collections revient à 7 / 8
+    document.querySelectorAll('.pn__f iframe').forEach((f) => { if (f.contentWindow === SPK.src) f.contentWindow.location.reload(); });
+  }
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || !e.data || e.data.scrap !== 'pack') return;
+    packOpen(e.source);
+  });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') packClose(); });
 
   /* Le site vitrine : une image dans son navigateur, et le lien */
   const SV_HTML = (m) => `<section class="sv ab-reveal"><div class="sv__txt"><h3 class="cr__h">${esc(m.title)}</h3>${m.paras.map((x) => `<p>${md(x)}</p>`).join('')}<a class="sv__go" href="${esc(m.href)}" target="_blank" rel="noopener">essayer le prototype <span>↗</span></a></div>

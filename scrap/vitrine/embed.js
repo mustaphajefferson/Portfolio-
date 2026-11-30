@@ -23,6 +23,8 @@
   if (MODE === "collections") {
     collections();
     ouvrirPack = function () {
+      // dans le portfolio, le pack s'ouvre en grand par-dessus la page
+      if (window.parent !== window) { try { window.parent.postMessage({ scrap: "pack" }, location.origin); return; } catch (e) { /* sinon dans le panneau */ } }
       const boite = $("#pack-app"), cadre = $("#pack-app-cadre");
       cadre.src = "../app.html?m=pack&t=" + Date.now();
       // l'écran du pack est fait pour un téléphone : on le met à l'échelle du panneau

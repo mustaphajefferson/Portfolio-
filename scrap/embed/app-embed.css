@@ -8,3 +8,6 @@ html.embed-scrap .scrap-page > :not(.scrap-scene) { display: none !important; }
 /* le pack : le titre, le pack, la carte ; l'après-pack reste */
 html.embed-pack .scene-pack { height: 100%; overflow: hidden !important; display: flex; flex-direction: column; justify-content: center; }
 @media (pointer: fine) { html.embed [data-action="activerGyro"] { display: none !important; } }
+/* le pack et la carte exclusive prennent plus de place */
+html.embed-pack .pack, html.embed-pack .exclusif-carte { width: 76%; }
+html.embed-pack .pack-mot { font-size: 38px; }
