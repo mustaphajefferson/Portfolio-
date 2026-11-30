@@ -1305,7 +1305,10 @@ body.is-mob .sq__how{display:none}
 .tl--flip.is-v{--fy:180deg}
 .tl.is-turning .tl__in{transition:transform .8s var(--ease-out)}
 .skp__body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(24px,5vw,90px);align-items:center}
-.skp__body .tl{width:100%;max-width:460px;justify-self:center}
+.skp__app{width:100%;max-width:480px;aspect-ratio:480/620;justify-self:center}
+.skp__app iframe,.pn__f iframe,.vv__f iframe{display:block;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
+.pn__f{height:var(--h);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line-strong),0 30px 60px -40px rgba(17,17,17,.45)}
+.vv__f{width:100%;max-width:470px;aspect-ratio:470/680;justify-self:center;border-radius:14px;overflow:hidden;background:#111;box-shadow:0 30px 50px -28px rgba(17,17,17,.5)}
 .skp__side{display:flex;flex-direction:column;gap:26px;align-items:flex-start}
 .skp__notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;width:100%}
 .skp__notes li{display:grid;grid-template-columns:minmax(0,11ch) minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid var(--line-strong);font-size:15px;line-height:1.5}
@@ -1348,7 +1351,8 @@ body.is-mob .sq__how{display:none}
   .pp__it{flex:0 0 68%;scroll-snap-align:center}
   .pp__txt{flex:0 0 78%;scroll-snap-align:center}
   .skp__body,.vv,.sv{grid-template-columns:1fr}
-  .skp__body .tl{max-width:78%}
+  .skp__app{max-width:100%}
+  .pn__f{height:var(--hm)}
   .rr__row{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
 }
 .bm{grid-column:1 / -1;display:flex;flex-direction:column;gap:18px;padding:clamp(18px,2.4vw,30px);margin-inline:calc(clamp(18px,2.4vw,30px) * -1);border-radius:18px;transition:background-color .12s,color .12s}
@@ -3877,19 +3881,19 @@ a.vc__th{display:grid}
       /* Couverture : des scraps posés sur la grille de l'app, à attraper et lancer.
          x, y = centre de la carte (en % du cadre), w = largeur (%), r = rotation ; m = position sur téléphone [x, y, w, r] (absente = carte cachée) */
       cover: [
-        { k: 'seb', x: 13, y: 36, w: 14.5, r: -7, d: 1.2, m: [25, 20, 36, -6] },
-        { k: 'maldeojo', x: 29, y: 75, w: 15, r: 5, d: .7, m: [26, 81, 34, 5] },
-        { k: 'alta', x: 41, y: 31, w: 13, r: -3, d: 1.5, m: [75, 19, 31, 4] },
+        { k: 'colectivo', x: 13, y: 36, w: 14.5, r: -7, d: 1.2, m: [25, 20, 36, -6] },
+        { k: 'juicy', x: 29, y: 75, w: 15, r: 5, d: .7, m: [26, 81, 34, 5] },
+        { k: 'cuba', x: 41, y: 30, w: 12.5, r: -3, d: 1.5, m: [75, 19, 31, 4] },
         { k: 'viudas', x: 66, y: 74, w: 14.5, r: 6, d: .9, m: [74, 81, 36, -4] },
-        { k: 'colectivo', x: 72, y: 30, w: 13.5, r: -5, d: 1.3 },
-        { k: 'skeleton', x: 88, y: 68, w: 11, r: 4, d: .8 },
-        { k: 'scrt', x: 90, y: 22, w: 10.5, r: 8, d: .6 }
+        { k: 'mexico', x: 72, y: 30, w: 13.5, r: -5, d: 1.3 },
+        { k: 'osaka', x: 88, y: 68, w: 11.5, r: 4, d: .8 },
+        { k: 'rexclub', x: 90, y: 22, w: 10.5, r: 8, d: .6 }
       ],
       lead: [
         "**SCRAP** est une application qui fait sortir les gens dans leur quartier. Les **affiches de la rue** deviennent des **collections à compléter** : on en capture une avec son téléphone, elle devient un **scrap**, numéroté selon le nombre de personnes qui l’ont trouvée avant nous.",
-        "Projet mené **en binôme** pendant le workshop « Expériences immersives » du Mastère Direction Artistique de LISAA, sur le thème de la **ville en réalité augmentée**. La consigne : une expérience qui **sort de l’écran**. Ici, le téléphone n’est qu’un prétexte : tout se passe dans la rue."
+        "Projet mené pendant le workshop « Expériences immersives » du Mastère Direction Artistique de LISAA, sur le thème de la **ville en réalité augmentée**. La consigne : une expérience qui **sort de l’écran**. Ici, le téléphone n’est qu’un prétexte : tout se passe dans la rue."
       ],
-      meta: [['contexte', 'Workshop LISAA · en binôme'], ['rôle', 'Concept, UX/UI et prototype codé'], ['supports', 'App mobile · site vitrine']],
+      meta: [['contexte', 'Workshop LISAA'], ['rôle', 'Concept, UX/UI et prototype codé'], ['supports', 'App mobile · site vitrine']],
       cols: [
         ['Capturer la rue', "On vise une affiche : le viseur se verrouille tout seul sur ses quatre coins, et elle devient un **scrap**. Son numéro dit sa **rareté** : les cinq premiers à la capturer ont un scrap **mythique**. Une affiche croisée tous les jours devient une trouvaille."],
         ['Coller, collectionner', "Chaque scrap se colle sur un **scrapbook** personnel, façon moodboard : on le déplace, on le **scotche**, on le **déchire**, on change le papier du fond. Les scraps se rangent aussi en **douze collections**. Une collection complète s’ouvre comme un **pack** et donne un scrap exclusif."],
@@ -3897,44 +3901,34 @@ a.vc__th{display:grid}
       ],
       stats: [],
       media: [
-        /* Téléphones : img = écran (390:844) ; scroll = longue image qui défile dans l'écran ; card = carte à incliner à la place d'un téléphone ; text = colonne de texte */
+        /* Téléphones : img = écran (390:844) */
         { phones: true, title: 'Sortir, capturer', intro: 'La **carte** montre les affiches autour de soi et ce qu’il manque à ses collections. On s’approche, on vise : le scrap arrive, numéroté et tamponné.', items: [
           { img: 'img/scrap/scrap-app-01-accueil-l.webp', t: 'Accueil', s: 'les affiches du quartier' },
           { img: 'img/scrap/scrap-app-13-carte-l.webp', t: 'La carte', s: 'Belleville, 130 affiches' },
           { img: 'img/scrap/scrap-app-21-scrap-capture-l.webp', t: 'Scrap capturé', s: 'N° 003, mythique' }
         ] },
-        /* Le scrap, recto et verso : on l'incline à la souris, on le retourne au clic */
-        { scrapCard: true, title: 'Un scrap', intro: 'L’objet au centre de l’app. Inclinez-le, retournez-le.', recto: 'img/scrap/scrap-card-alta-l.webp', verso: 'img/scrap/scrap-card-alta-verso-l.webp', ar: '900/1036', notes: [
-          ['N° 003', 'Le **rang** : deux personnes l’ont capturée avant.'],
-          ['Concerts', 'L’**onglet** de sa collection.'],
-          ['Paris 20e · 12.11.26', 'Le **tampon** : où et quand.'],
-          ['Au verso', 'La **fiche** : artiste, lieu, tags, rareté, et combien de personnes l’ont trouvée.']
+        /* Le scrap : la vraie scène de l'app (scrap/app.html), s = l'affiche */
+        { scrapCard: true, title: 'Un scrap', intro: 'La vraie scène de l’app. Bougez la souris pour l’incliner, cliquez dessus pour la retourner.', src: 'scrap/app.html?m=scrap&s=maldeojo', alt: 'Le scrap Mal de Ojo, à incliner et retourner', notes: [
+          ['N° 004', 'Le **rang** : trois personnes l’ont capturée avant. Parmi les cinq premiers, il est **mythique**.'],
+          ['Street art', 'L’**onglet** de sa collection, ici 2 scraps sur 12.'],
+          ['Paris 20e · 13.11.26', 'Le **tampon** : où et quand.'],
+          ['Au verso', 'La **fiche** : artiste, lieu, heure, tags, rareté, et combien de personnes l’ont trouvée.']
         ] },
         /* La rareté : quatre scraps, du plus rare au plus courant */
         { rarity: true, title: 'Le numéro dit la rareté', intro: 'Plus on capture une affiche tôt, plus son scrap est rare. Être parmi les premiers, ça se voit.', items: [
-          { k: 'alta', t: 'Mythique', s: 'N° 003 · parmi les 5 premiers' },
-          { k: 'seb', t: 'Rare', s: 'N° 019 · parmi les 20 premiers' },
-          { k: 'viudas', t: 'Peu vue', s: 'N° 027 · encore peu capturée' },
+          { k: 'skeleton', t: 'Mythique', s: 'N° 002 · parmi les 5 premiers' },
+          { k: 'colectivo', t: 'Rare', s: 'N° 006 · parmi les 20 premiers' },
+          { k: 'mexico', t: 'Peu vue', s: 'N° 037 · encore peu capturée' },
           { k: 'scrt', t: 'Commune', s: 'N° 112 · déjà bien capturée' }
         ] },
-        /* L'affiche vivante : la boucle vidéo enregistrée dans l'app */
-        { vivante: true, title: 'Les affiches vivantes', paras: [
-          "Certaines affiches existent aussi en **version animée**, publiée avec le papier. Quand on la vise, SCRAP la reconnaît et la **réveille** : le personnage danse, le texte défile.",
-          "On penche le téléphone, ou on la touche, pour la faire réagir. Une surprise réservée à ceux qui sont **devant le mur**, jamais une publicité."
-        ], mp4: 'img/scrap/scrap-vivante.mp4', poster: 'img/scrap/scrap-vivante-poster.webp', ar: '716/1012', cap: '« Colle fraîche », l’affiche vivante de la démo' },
-        { phones: true, title: 'Le scrapbook', intro: 'Les scraps se collent sur un carnet, façon **moodboard** : on les déplace, on les **scotche**, on les **déchire**, on change le papier du fond.', items: [
-          { scroll: 'img/scrap/scrap-scrapbook-long.webp', t: 'Le carnet « Belleville »', s: 'il défile tout seul' },
-          { img: 'img/scrap/scrap-app-28-collection-l.webp', t: 'Ma collection', s: '22 scraps, 5 quartiers' },
-          { text: true, paras: [
-            "Le carnet est **privé par défaut**. On le partage si on veut, en image, ou posé sur la photo d’un vrai mur.",
-            "Rangements tout faits, flèches et soulignements animés, dessin à la main, **8 fonds** et **5 types de déchirure**."
-          ] }
+        /* L'affiche vivante : le panneau de la vitrine (scrap/vitrine/embed.html?m=vivante) */
+        { vivante: true, title: 'Les affiches vivantes', src: 'scrap/vitrine/embed.html?m=vivante', paras: [
+          "Certaines affiches existent aussi en **version animée**, publiée avec le papier. Quand on la capture, SCRAP la reconnaît et la **réveille** : les lettres tombent, les briques se décrochent, l’étoile tourne.",
+          "On bouge la souris (ou on penche le téléphone) pour la faire réagir, on clique pour la secouer. **Capturez-la** pour rejouer le réveil."
         ] },
-        { phones: true, title: 'Compléter une collection', intro: 'Quand il manque un scrap, la collection dit où aller le chercher. Une fois complète, elle s’ouvre comme un **pack** : on tire la languette, et la carte exclusive sort, **holographique**.', items: [
-          { img: 'img/scrap/scrap-app-31-concerts-l.webp', t: 'Concerts', s: '7 / 8, il en manque un' },
-          { img: 'img/scrap/scrap-app-32-pack-l.webp', t: 'Le pack', s: 'on tire la languette' },
-          { card: 'img/scrap/scrap-exclusive-l.webp', ar: '900/1251', holo: true, t: 'La carte exclusive', s: 'N° 001, à incliner' }
-        ] },
+        /* Les panneaux à essayer : la version tablette du scrapbook et des collections */
+        { panel: true, title: 'Ton scrapbook, ta façon', intro: 'Les scraps se collent sur un carnet, façon **moodboard**. Essayez : attrapez-les, **scotchez**-les, **déchirez**-les en traçant un trait, changez le **papier du fond**.', src: 'scrap/vitrine/embed.html?m=scrapbook', h: 'min(80vh, 720px)', hm: '560px' },
+        { panel: true, title: 'Compléter une collection', intro: 'Il manque un scrap aux **Concerts** : capturez-le. La collection se termine et l’app joue sa fin : le **pack** à ouvrir en tirant la languette, puis la **carte exclusive** holographique, qui réagit à la souris.', src: 'scrap/vitrine/embed.html?m=collections', h: '520px', hm: '600px' },
         /* Le site vitrine : une seule image, dans son navigateur, et le lien pour l'essayer */
         { site: true, title: 'Le site vitrine', img: 'img/scrap/scrap-vitrine-accueil-s.webp', big: 'img/scrap/scrap-vitrine-accueil-l.webp', url: 'mustaphajefferson.github.io/experience-immersive', href: 'https://mustaphajefferson.github.io/experience-immersive/', paras: [
           "Sur ordinateur, l’adresse de l’app ouvre un **site vitrine** qui explique le concept au défilement et le fait **essayer** : attraper les affiches, en capturer une, déchirer un scrap, ouvrir un pack.",
@@ -4158,6 +4152,7 @@ a.vc__th{display:grid}
       if (m.rarity) return RR_HTML(m);
       if (m.vivante) return VV_HTML(m);
       if (m.site) return SV_HTML(m);
+      if (m.panel) return PN_HTML(m);
       if (m.monitor) return MO_HTML(m);
       if (m.text) return `<div class="pj-text ab-reveal ${m.cls}">${m.title ? `<h3 class="cr__h">${esc(m.title)}</h3>` : ''}${m.paras.map((x) => `<p>${md(x)}</p>`).join('')}</div>`;
       if (m.carousel) {
@@ -4203,7 +4198,7 @@ a.vc__th{display:grid}
     pjInner.querySelectorAll('[data-bm]').forEach(initBookmark);
     pjInner.querySelectorAll('[data-sq]').forEach(initSq);
     pjInner.querySelectorAll('[data-tilt]').forEach(initTilt);
-    pjInner.querySelectorAll('[data-vv]').forEach(initVv);
+    pjInner.querySelectorAll('.skp').forEach(initSk);
     pjInner.querySelectorAll('[data-mo]').forEach(initMonitor);
     pjInner.querySelectorAll('[data-bk]').forEach((el) => initBook(el, P.book));
     pjInner.querySelectorAll('.pj-cover [data-bw]').forEach((el) => initBw(el, P));
@@ -5150,11 +5145,18 @@ a.vc__th{display:grid}
   };
   const PP_HTML = (m) => `<section class="pp-wrap ab-reveal ${m.cls || ''}"><div class="sec-hd"><h3 class="cr__h">${esc(m.title)}</h3>${m.intro ? `<p class="sec-intro">${md(m.intro)}</p>` : ''}</div><div class="pp" style="--n:${m.items.length}">${m.items.map(PP_ITEM).join('')}</div></section>`;
 
-  /* Le scrap : recto et verso, à incliner et retourner */
+  /* Le scrap : la vraie scène de l'app dans un cadre ; le bouton la retourne */
   const SK_HTML = (m) => `<section class="skp ab-reveal"><div class="sec-hd"><h3 class="cr__h">${esc(m.title)}</h3>${m.intro ? `<p class="sec-intro">${md(m.intro)}</p>` : ''}</div>
-    <div class="skp__body"><div class="tl tl--flip is-holo" data-tilt data-flip style="--ar:${m.ar};--m:url(${esc(m.recto)});--mb:url(${esc(m.verso)})" role="button" tabindex="0" aria-label="retourner le scrap">
-      <div class="tl__in"><div class="tl__f"><img src="${esc(m.recto)}" alt="Le scrap Alta Fidelidad, recto" loading="lazy" decoding="async" draggable="false"><i class="tl__sh"></i></div><div class="tl__b"><img src="${esc(m.verso)}" alt="Le scrap Alta Fidelidad, verso" loading="lazy" decoding="async" draggable="false"><i class="tl__sh"></i></div></div></div>
+    <div class="skp__body"><div class="skp__app"><iframe src="${esc(m.src)}" title="${esc(m.alt)}" loading="lazy" allow="accelerometer; gyroscope"></iframe></div>
     <div class="skp__side"><ol class="skp__notes">${m.notes.map(([k, x]) => `<li><b>${esc(k)}</b><span>${md(x)}</span></li>`).join('')}</ol><button type="button" class="skp__btn" data-a="flip">retourner le scrap</button></div></div></section>`;
+  function initSk(el) {
+    const f = el.querySelector('iframe'), b = el.querySelector('[data-a="flip"]');
+    if (f && b) b.addEventListener('click', () => { try { f.contentWindow.postMessage('retourner', location.origin); } catch (e) { /* rien */ } });
+  }
+  /* Un panneau à essayer (scrap/vitrine/embed.html) */
+  const PN_HTML = (m) => `<section class="pn ab-reveal"><div class="sec-hd"><h3 class="cr__h">${esc(m.title)}</h3>${m.intro ? `<p class="sec-intro">${md(m.intro)}</p>` : ''}</div>
+    <div class="pn__f" style="--h:${m.h};--hm:${m.hm || m.h}"><iframe src="${esc(m.src)}" title="${esc(m.title)}" loading="lazy" allow="accelerometer; gyroscope"></iframe></div></section>`;
+
   function initTilt(el) {
     const flip = el.hasAttribute('data-flip'), inn = el.querySelector('.tl__in');
     let v = false;
@@ -5176,16 +5178,9 @@ a.vc__th{display:grid}
   const RR_HTML = (m) => `<section class="rr ab-reveal"><div class="sec-hd"><h3 class="cr__h">${esc(m.title)}</h3>${m.intro ? `<p class="sec-intro">${md(m.intro)}</p>` : ''}</div>
     <div class="rr__row">${m.items.map((it, i) => `<figure class="rr__it" style="--k:${i}"><div class="rr__c"><img src="img/scrap/scrap-card-${it.k}-s.webp" srcset="img/scrap/scrap-card-${it.k}-s.webp 460w, img/scrap/scrap-card-${it.k}-l.webp 900w" sizes="(max-width:760px) 45vw, 22vw" alt="" loading="lazy" decoding="async" draggable="false"></div><figcaption><b>${esc(it.t)}</b><span>${esc(it.s)}</span></figcaption></figure>`).join('')}</div></section>`;
 
-  /* L'affiche vivante : la vidéo se charge à l'approche et tourne en boucle, sans le son */
+  /* L'affiche vivante : le panneau de la vitrine, capturé puis réveillé */
   const VV_HTML = (m) => `<section class="vv ab-reveal"><div class="vv__txt"><h3 class="cr__h">${esc(m.title)}</h3>${m.paras.map((x) => `<p>${md(x)}</p>`).join('')}</div>
-    <figure class="vv__fig"><div class="vv__v" style="aspect-ratio:${m.ar}"><video data-vv data-src="${esc(m.mp4)}" poster="${esc(m.poster)}" muted loop playsinline preload="none"></video></div><figcaption class="rl"><b>${esc(m.cap)}</b></figcaption></figure></section>`;
-  function initVv(v) {
-    if (reduce) return;
-    const io = new IntersectionObserver(([en]) => {
-      if (en.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
-    }, { root: pj, threshold: .25 });
-    io.observe(v);
-  }
+    <div class="vv__f"><iframe src="${esc(m.src)}" title="${esc(m.title)}" loading="lazy"></iframe></div></section>`;
 
   /* Le site vitrine : une image dans son navigateur, et le lien */
   const SV_HTML = (m) => `<section class="sv ab-reveal"><div class="sv__txt"><h3 class="cr__h">${esc(m.title)}</h3>${m.paras.map((x) => `<p>${md(x)}</p>`).join('')}<a class="sv__go" href="${esc(m.href)}" target="_blank" rel="noopener">essayer le prototype <span>↗</span></a></div>

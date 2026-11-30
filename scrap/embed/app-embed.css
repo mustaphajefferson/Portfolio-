@@ -1,0 +1,10 @@
+/* Une scène de l'app dans le portfolio : ni en-tête, ni pied, ni onglets, fond transparent. */
+html.embed, html.embed body, html.embed #app, html.embed .ecran { background: transparent !important; }
+html.embed .entete, html.embed .pied, html.embed .zone-menu { display: none !important; }
+html.embed .ecran { height: 100%; }
+/* le scrap : la scène seule, centrée */
+html.embed-scrap .scrap-page { display: flex; flex-direction: column; justify-content: center; height: 100%; overflow: hidden !important; padding-top: 0; padding-bottom: 0; }
+html.embed-scrap .scrap-page > :not(.scrap-scene) { display: none !important; }
+/* le pack : le titre, le pack, la carte ; l'après-pack reste */
+html.embed-pack .scene-pack { height: 100%; overflow: hidden !important; display: flex; flex-direction: column; justify-content: center; }
+@media (pointer: fine) { html.embed [data-action="activerGyro"] { display: none !important; } }

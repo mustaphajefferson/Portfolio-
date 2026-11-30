@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SCRAP · panneau</title>
+  <!-- Un panneau de la vitrine de SCRAP, seul, pour le portfolio : embed.html?m=scrapbook | collections | vivante -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="vivantes.css">
+  <link rel="stylesheet" href="vitrine.css">
+  <link rel="stylesheet" href="embed.css">
+  <script>document.documentElement.className = "m-" + ((location.search.match(/[?&]m=([a-z]+)/) || [])[1] || "scrapbook");</script>
+</head>
+<body>
+  <div class="curseur" aria-hidden="true"><span class="curseur-carre"></span><span class="curseur-etiquette"></span></div>
+
+  <!-- ═══ Le scrapbook : déplacer, scotcher, déchirer, changer le fond ═══ -->
+  <section class="s-scrapbook" id="scrapbook">
+    <div class="planche fond-papier" id="planche">
+      <div class="planche-fond-suivant" id="planche-fond-suivant"></div>
+      <div class="planche-scraps" id="planche-scraps"></div>
+      <div class="planche-indice meta" id="planche-indice">Glisse pour déplacer</div>
+    </div>
+    <div class="outils" id="outils" role="toolbar" aria-label="Outils du scrapbook">
+      <button class="outil actif" data-outil="deplacer" data-curseur="Déplacer">Déplacer</button>
+      <button class="outil" data-outil="scotch" data-curseur="Scotch">Scotch</button>
+      <div class="outils-scotchs" id="outils-scotchs"></div>
+      <button class="outil" data-outil="dechirer" data-curseur="Déchirer">Déchirer</button>
+      <span class="outils-sep"></span>
+      <div class="outils-fonds" id="outils-fonds"></div>
+      <span class="outils-sep"></span>
+      <button class="outil" data-action="ranger" data-curseur="Ranger">Ranger</button>
+      <button class="outil" data-action="remettre" data-curseur="Recoller">Tout recoller</button>
+    </div>
+  </section>
+
+  <!-- ═══ Les collections : il manque un scrap aux Concerts ═══ -->
+  <section class="s-collections" id="collections">
+    <div class="collections-corps">
+      <ul class="collections-liste" id="collections-liste"></ul>
+      <div class="collections-vue">
+        <div class="collections-compteur"><span class="collections-n" id="collections-n">7</span><span class="collections-total" id="collections-total">/ 8</span></div>
+        <div class="barre"><i id="collections-barre"></i></div>
+        <p class="meta" id="collections-info">Il manque 1 scrap</p>
+        <div class="collections-grille" id="collections-grille"></div>
+      </div>
+    </div>
+    <!-- La fin de collection : l'écran du pack de l'app, joué tel quel -->
+    <div class="pack-app" id="pack-app" aria-hidden="true">
+      <iframe id="pack-app-cadre" title="Ouvrir le pack de la collection Concerts" allow="accelerometer; gyroscope"></iframe>
+      <button class="outil pack-app-rejouer" id="pack-app-rejouer" data-curseur="Rejouer">Rejouer</button>
+    </div>
+  </section>
+
+  <!-- ═══ L'affiche vivante : on la capture, elle se réveille ═══ -->
+  <section class="s-viv" id="vivantes">
+    <div class="viv-zone">
+      <div class="viv-cadre" id="viv-cadre">
+        <div class="vivante-scene" id="vivante-scene" data-curseur="Capturer"></div>
+        <i class="viv-coin hg"></i><i class="viv-coin hd"></i><i class="viv-coin bg"></i><i class="viv-coin bd"></i>
+        <span class="viv-tampon" id="viv-tampon">Affiche vivante<br>Paris 20e · 17.11.26</span>
+      </div>
+      <div class="viv-flash" id="viv-flash"></div>
+    </div>
+    <div class="viv-bas">
+      <span class="meta viv-etat" id="viv-etat"><i></i>Affiche endormie · Terrain vague</span>
+      <button class="viv-btn" id="viv-capturer" data-curseur="Capturer">Capturer l’affiche</button>
+    </div>
+  </section>
+
+  <script src="../vendor/gsap/gsap.min.js"></script>
+  <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="../vendor/gsap/Draggable.min.js"></script>
+  <script src="../vendor/gsap/InertiaPlugin.min.js"></script>
+  <script src="../vendor/gsap/SplitText.min.js"></script>
+  <script src="../vendor/gsap/Flip.min.js"></script>
+  <script src="../vendor/gsap/DrawSVGPlugin.min.js"></script>
+  <script src="../vendor/gsap/ScrambleTextPlugin.min.js"></script>
+  <script src="../vendor/gsap/CustomEase.min.js"></script>
+  <script src="vitrine-lib.js"></script>
+  <script src="embed.js"></script>
+</body>
+</html>

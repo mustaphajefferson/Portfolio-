@@ -1,0 +1,94 @@
+/* Généré par site/tools/build.py depuis design/tokens.json. Ne pas éditer. */
+:root {
+  --fond-principal: #FFFFFF;
+  --fond-secondaire: #F1F1EE;
+  --fond-inverse: #111111;
+  --texte-principal: #111111;
+  --texte-secondaire: #6B6B67;
+  --texte-inverse: #FFFFFF;
+  --trait-defaut: #DCDCD8;
+  --trait-fort: #111111;
+  --accent-capture: #FF0000;
+  --accent-sur-accent: #FFFFFF;
+  --grille-module: 24px;
+  --grille-trait: rgba(17, 17, 17, 0.05);
+  --grille-trait-marque: rgba(17, 17, 17, 0.09);
+  --grille-repere: rgba(107, 107, 103, 0.5);
+  --ecran-largeur: 402px;
+  --ecran-hauteur: 874px;
+  --marge: 16px;
+  --gouttiere: 8px;
+  --colonne: 86.5px;
+  --espace-4: 4px;
+  --espace-8: 8px;
+  --espace-12: 12px;
+  --espace-16: 16px;
+  --espace-24: 24px;
+  --espace-32: 32px;
+  --espace-48: 48px;
+  --espace-64: 64px;
+  --filet: 1px;
+  --rayon: 0px;
+  --police: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+[data-theme="sombre"] {
+  --fond-principal: #111111;
+  --fond-secondaire: #1C1C1B;
+  --fond-inverse: #FFFFFF;
+  --texte-principal: #FFFFFF;
+  --texte-secondaire: #9A9A96;
+  --texte-inverse: #111111;
+  --trait-defaut: #2B2B29;
+  --trait-fort: #FFFFFF;
+  --accent-capture: #FF0000;
+  --accent-sur-accent: #FFFFFF;
+}
+.t-titre-xl {
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 40px;
+  letter-spacing: -0.03em;
+}
+.t-titre-l {
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 30px;
+  letter-spacing: -0.02em;
+}
+.t-titre-m {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+}
+.t-texte-corps {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.005em;
+}
+.t-texte-petit {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: 0em;
+}
+.t-texte-label {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -0.005em;
+}
+.t-texte-meta {
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.t-chiffre-capture {
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 56px;
+  letter-spacing: -0.05em;
+}
