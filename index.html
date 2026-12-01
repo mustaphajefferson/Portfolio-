@@ -333,7 +333,7 @@ body.is-mob #scene,body.is-mob .modes,body.is-mob .fx-btn,body.is-mob .fx,body.i
 
 /* ---------- Page à propos ---------- */
 /* Profil : photo + nom fixes à gauche, texte qui s'allume au scroll à droite */
-.ab-me{position:relative;height:560vh;padding-top:calc(var(--top) + 60px)}
+.ab-me{position:relative;height:420vh;padding-top:calc(var(--top) + 60px)}
 .ab-me__sticky{position:sticky;top:calc(var(--top) + 60px);height:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center}
 .ab-me__left{display:flex;flex-direction:column;gap:14px;min-width:0}
 .ab-me__left .ab-photo{align-items:flex-start}
@@ -349,38 +349,13 @@ body.is-mob #scene,body.is-mob .modes,body.is-mob .fx-btn,body.is-mob .fx,body.i
 .ab-me__right .ab-phrase p{margin:0}
 .ab-phrase .w.k{font-weight:700;letter-spacing:-.03em}
 /* Portrait en particules (pas de photo) + mots-clés du profil qui s'écartent pour laisser passer une forme ou une photo */
-/* mots-clés : le mot s'ouvre pour laisser passer une forme ou une photo ; effets « logiciel » (sélection, cadre, images clés) */
-.ab-phrase{--sel:#2f6bff}
-.kw{position:relative}
+/* mots-clés : le mot s'ouvre pour laisser passer une icône (ou une photo) */
 .kw-m{position:relative;display:inline-block;width:0;height:.84em;vertical-align:-.07em;overflow:hidden;border-radius:.08em;opacity:0;transition:width .8s var(--ease-io),margin .8s var(--ease-io),opacity .5s}
 .kw.is-seen .kw-m{width:var(--mw);margin:0 .07em;opacity:1}
 .kw.is-seen .kw-m--gap{margin:0 .25em 0 0}
 .kw-m img,.kw-m svg{display:block;width:var(--mw);height:100%;object-fit:cover;max-width:none}
 .kw-m svg{color:var(--fg)}
-.kw-m--img::before,.kw-m--img::after{content:"+";position:absolute;top:50%;translate:0 -52%;font-size:.34em;font-weight:400;line-height:1;color:#fff;left:22%;z-index:1}
-.kw-m--img::after{left:auto;right:22%}
-.kw-n{position:absolute;font-size:.36em;font-weight:500;letter-spacing:0;line-height:1;margin:-.3em 0 0 .06em;opacity:0;transition:opacity .4s}
-.kw.is-seen .kw-n{opacity:.55}
-.kw.is-on .kw-n{opacity:1;color:var(--sel)}
-/* sélection de texte avec poignées */
-.kw.fx-sel{background:linear-gradient(color-mix(in srgb,var(--sel) 22%,transparent),color-mix(in srgb,var(--sel) 22%,transparent)) no-repeat 0 0/0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .7s var(--ease-io)}
-.kw.fx-sel.is-on{background-size:100% 100%}
-.kw.fx-sel::before,.kw.fx-sel::after{content:"";display:inline-block;width:.34em;height:1.2em;margin:0 -.17em;vertical-align:-.24em;opacity:0;scale:1 0;transition:opacity .3s,scale .5s var(--ease-out);
-  background:radial-gradient(circle at 50% .13em,var(--sel) .12em,transparent .13em),linear-gradient(var(--sel),var(--sel)) 50% 100%/2px calc(100% - .14em) no-repeat}
-.kw.fx-sel::after{background:radial-gradient(circle at 50% calc(100% - .13em),var(--sel) .12em,transparent .13em),linear-gradient(var(--sel),var(--sel)) 50% 0/2px calc(100% - .14em) no-repeat}
-.kw.fx-sel.is-on::before,.kw.fx-sel.is-on::after{opacity:1;scale:1;transition-delay:.25s}
-/* cadre de sélection (pointillés + poignées carrées) */
-.kw.fx-box{outline:1px dashed transparent;outline-offset:.1em;transition:outline-color .3s}
-.kw.fx-box.is-on{outline-color:var(--sel)}
-.kw.fx-box::before,.kw.fx-box::after{content:"";display:inline-block;box-sizing:border-box;width:.22em;height:.22em;border:1.5px solid var(--sel);background:var(--bg);vertical-align:.78em;margin:0 -.11em;opacity:0;scale:0;transition:opacity .3s,scale .45s var(--ease-out);position:relative;z-index:1}
-.kw.fx-box::after{vertical-align:-.3em}
-.kw.fx-box.is-on::before,.kw.fx-box.is-on::after{opacity:1;scale:1}
-/* images clés : losanges aux deux bouts + trait de timeline */
-.kw.fx-key{background:linear-gradient(var(--sel),var(--sel)) no-repeat 0 100%/0% 2px;transition:background-size .8s var(--ease-io)}
-.kw.fx-key.is-on{background-size:100% 2px}
-.kw.fx-key::before,.kw.fx-key::after{content:"";display:inline-block;width:.22em;height:.22em;background:var(--sel);rotate:45deg;vertical-align:.22em;margin:0;width:0;opacity:0;transition:width .5s var(--ease-io),margin .5s var(--ease-io),opacity .3s}
-.kw.fx-key.is-on::before,.kw.fx-key.is-on::after{width:.22em;margin:0 .16em;opacity:1}
-@media (prefers-reduced-motion: reduce){.kw-m,.kw::before,.kw::after,.kw{transition:none!important}}
+@media (prefers-reduced-motion: reduce){.kw-m{transition:none!important}}
 .ab-pp__box{position:relative;display:block;height:clamp(380px,calc(100vh - var(--top) - var(--bottom) - 200px),780px);height:clamp(380px,calc(100dvh - var(--top) - var(--bottom) - 200px),780px);width:auto;aspect-ratio:4/5;max-width:min(100%,46vw);
   border-radius:16px;overflow:hidden;background:var(--fg);color:var(--bg);box-shadow:0 30px 60px -18px var(--shadow),0 0 0 1px var(--line-strong);
   touch-action:pan-y;cursor:crosshair;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease-out)}
@@ -6293,10 +6268,10 @@ a.vc__th{display:grid}
 </script>
 
 <script>
-/* ---------- Portrait en particules + mots-clés du profil ----------
-   Au repos : une silhouette (crâne rasé, visage modelé par la lumière) qui suit le curseur.
-   Au scroll : chaque mot-clé s'écarte pour laisser passer une forme ou une photo, s'anime « comme dans un logiciel »,
-   et les particules du cadre dessinent une forme liée au mot. Après le dernier mot, retour à la silhouette. */
+/* ---------- Portrait en particules (3D) + mots-clés du profil ----------
+   Au repos : un buste en volume (crâne rasé, nez, arcades, oreilles, cou, épaules), fait de points posés sur sa surface,
+   éclairé par une lumière fixe : il tourne vers le curseur, la lumière glisse sur le volume.
+   Au scroll : certains mots s'ouvrent pour laisser passer une icône, et les particules dessinent la même forme. */
 (() => {
   const cv = document.getElementById('ppCv'), phrase = document.getElementById('phrase');
   if (!cv || !phrase) return;
@@ -6305,18 +6280,79 @@ a.vc__th{display:grid}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse = matchMedia('(hover: none), (pointer: coarse)').matches;
   if (coarse) hint.textContent = 'touchez le portrait';
-  const N = coarse ? 4400 : 8800, W0 = 400, H0 = 500, MOUSE_R = 58;
+  const Q = coarse ? .55 : 1, W0 = 400, H0 = 500, MOUSE_R = 58;
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const g2 = (x, y, sx, sy) => Math.exp(-(x * x) / sx - (y * y) / sy);
+
+  /* ===== Le buste en 3D (unités : 1 ≈ 105 px ; x à droite, y en haut, z vers nous) ===== */
+  const head = (u, v) => {             // u : tour de tête (0 = face), v : hauteur
+    const dx = Math.cos(v) * Math.sin(u), dy = Math.sin(v), dz = Math.cos(v) * Math.cos(u);
+    let x = .74 * dx, y = .98 * dy, z = .86 * dz;
+    const jaw = smooth(-.2, -.98, y); x *= 1 - .34 * jaw; z *= 1 - .1 * jaw;   // mâchoire qui s'affine
+    const f = Math.max(0, dz) ** 2, ax = Math.abs(x);
+    z += f * (
+      .13 * Math.exp(-(x * x) / (.008 + .022 * smooth(-.1, -.36, y))) * smooth(.14, -.02, y) * smooth(-.42, -.3, y) * (1 + 1.1 * smooth(-.02, -.3, y))   // nez
+      - .05 * g2(x, y + .38, .02, .002)                                                 // sous le nez
+      + .08 * g2(ax - .22, y - .14, .035, .004)                                          // arcades
+      - .16 * g2(ax - .25, y - .03, .014, .008)                                         // orbites
+      + .05 * g2(ax - .36, y + .14, .016, .02)                                          // pommettes
+      + .045 * g2(x, y + .5, .025, .0025) - .035 * g2(x, y + .565, .03, .0006)          // lèvres
+      + .06 * g2(x, y + .8, .03, .012)                                                  // menton
+    );
+    return [x, y, z];
+  };
+  const ear = (u, v, s) => {           // coque aplatie, collée sur le côté
+    const dx = Math.cos(v) * Math.sin(u), dy = Math.sin(v), dz = Math.cos(v) * Math.cos(u);
+    return [s * (.74 + .07 * Math.abs(dx)), -.02 + .21 * dy, -.06 + .13 * dz];
+  };
+  const neck = (u, v) => [.3 * Math.sin(u), v, -.1 + .32 * Math.cos(u)];
+  const torso = (u, v) => {            // v de -1.1 à -3.1 : trapèzes en pente, épaules arrondies, poitrine
+    const sh = smooth(-1.12, -1.7, v), W = .3 + 1.3 * sh + .08 * smooth(-1.7, -2.2, v), D = .3 + .28 * sh;
+    const su = Math.sin(u), cu = Math.cos(u);
+    return [W * su, v - .1 * Math.abs(su) * sh, -.14 + D * cu];
+  };
+  const PARTS = [
+    { f: head, n: 5600, u: [-2.4, 2.4], v: [-1.45, 1.57], mode: 'sphere', turn: 1 },
+    { f: (u, v) => ear(u, v, -1), n: 240, u: [-3.14, 3.14], v: [-1.5, 1.5], mode: 'sphere', turn: 1 },
+    { f: (u, v) => ear(u, v, 1), n: 240, u: [-3.14, 3.14], v: [-1.5, 1.5], mode: 'sphere', turn: 1 },
+    { f: neck, n: 650, u: [-2, 2], v: [-1.25, -.6], turn: .75 },
+    { f: torso, n: 3200, u: [-2.2, 2.2], v: [-3.15, -1.12], turn: .3 }
+  ];
+  const PTS = [];
+  PARTS.forEach((pt) => {
+    const n = Math.round(pt.n * Q), e = 1e-3, cand = [];
+    // candidats en grand nombre, puis tirage selon l'aire réelle : le nez, les arcades reçoivent autant de points que le reste
+    for (let i = 0; i < n * 5; i++) {
+      const u = pt.u[0] + Math.random() * (pt.u[1] - pt.u[0]);
+      const v = pt.v[0] + Math.random() * (pt.v[1] - pt.v[0]);
+      const p = pt.f(u, v), a = pt.f(u + e, v), b = pt.f(u, v + e);
+      const t1 = [a[0] - p[0], a[1] - p[1], a[2] - p[2]], t2 = [b[0] - p[0], b[1] - p[1], b[2] - p[2]];
+      let nx = t1[1] * t2[2] - t1[2] * t2[1], ny = t1[2] * t2[0] - t1[0] * t2[2], nz = t1[0] * t2[1] - t1[1] * t2[0];
+      const l = Math.hypot(nx, ny, nz) || 1e-12; nx /= l; ny /= l; nz /= l;
+      if (nx * p[0] + ny * p[1] + nz * (p[2] + .1) < 0) { nx = -nx; ny = -ny; nz = -nz; }   // normale vers l'extérieur
+      cand.push([p, nx, ny, nz, l]);
+    }
+    const tot = cand.reduce((acc, c) => acc + c[4], 0);
+    let acc = 0, k = 0; const step = tot / n, start = Math.random() * step;
+    for (const c of cand) {
+      acc += c[4];
+      while (k < n && start + k * step < acc) {
+        k++;
+        const [p, nx, ny, nz] = c, j = () => (Math.random() - .5) * .012;
+      PTS.push({ x: p[0] + j(), y: p[1] + j(), z: p[2] + j(), nx, ny, nz, turn: pt.turn, fade: 1 - smooth(-2.5, -3.1, p[1]), th: Math.random() ** .85 });
+      }
+    }
+  });
+  const N = PTS.length;
+  const UNIT = 108, CX = 200, CY = 165, FOCAL = 5;
+  const LIGHT = (() => { const l = [-.62, .42, .66], m = Math.hypot(...l); return l.map((c) => c / m); })();
+  PTS.forEach((q) => { q.k = q.x * UNIT + (Math.random() - .5) * 60; });
+  const meOrder = PTS.map((q, i) => i).sort((a, b) => PTS[a].k - PTS[b].k);   // pour l'appariement avec les formes
 
   /* ===== Formes (repère 400 × 500) : f = remplir, s = trait (w = épaisseur), x = découper, e = ellipse ===== */
   const rot = (deg, cx, cy) => new DOMMatrix().translate(cx, cy).rotate(deg).translate(-cx, -cy);
   const ARM = rot(-14, 85, 172);
   const SHAPES = {
-    plume: [
-      { t: 'f', d: 'M200 62C264 146 296 232 284 320L224 432L200 474L176 432L116 320C104 232 136 146 200 62Z' },
-      { t: 'x', d: 'M217 302A17 17 0 1 1 183 302A17 17 0 1 1 217 302Z' },
-      { t: 'xs', d: 'M200 318V476', w: 6 },
-      { t: 'xs', d: 'M150 212C180 228 220 228 250 212', w: 4 }
-    ],
     clap: [
       { t: 'f', d: 'M97 212H303Q315 212 315 224V402Q315 414 303 414H97Q85 414 85 402V224Q85 212 97 212Z' },
       { t: 's', d: 'M85 176H315V206H85Z', w: 5 },
@@ -6331,20 +6367,6 @@ a.vc__th{display:grid}
       { t: 's', d: 'M90 400H190M310 130H210', w: 3 },
       { t: 'e', cx: 190, cy: 400, rx: 10, ry: 10 }, { t: 'e', cx: 210, cy: 130, rx: 10, ry: 10 },
       { t: 'f', d: 'M90 376L114 400L90 424L66 400Z' }, { t: 'f', d: 'M310 106L334 130L310 154L286 130Z' }
-    ],
-    notes: [
-      { t: 'e', cx: 138, cy: 384, rx: 42, ry: 29, r: -22 }, { t: 'e', cx: 284, cy: 350, rx: 42, ry: 29, r: -22 },
-      { t: 'f', d: 'M166 152H180V380H166Z' }, { t: 'f', d: 'M312 118H326V346H312Z' },
-      { t: 'f', d: 'M166 152L326 118V166L166 200Z' }, { t: 'f', d: 'M166 222L326 188V212L166 246Z' }
-    ],
-    eiffel: [
-      { t: 'f', d: 'M200 46L205 98L213 98L224 198L244 198L248 222L240 224C254 290 284 390 318 472L262 472C252 420 230 388 200 388C170 388 148 420 138 472L82 472C116 390 146 290 160 224L152 222L156 198L176 198L187 98L195 98Z' },
-      { t: 'xs', d: 'M188 118L212 176M212 118L188 176M174 244L226 312M226 244L174 312M136 344H264', w: 4 }
-    ],
-    globe: [
-      { t: 's', d: 'M342 252A142 142 0 1 1 58 252A142 142 0 1 1 342 252Z', w: 12 },
-      { t: 's', d: 'M200 110C120 150 120 354 200 394C280 354 280 150 200 110ZM200 110V394', w: 6 },
-      { t: 's', d: 'M60 252H340M76 186H324M76 318H324', w: 6 }
     ],
     ampoule: [
       { t: 'f', d: 'M200 96C266 96 314 144 314 208C314 256 288 280 268 308C256 326 252 338 252 356H148C148 338 144 326 132 308C112 280 86 256 86 208C86 144 134 96 200 96Z' },
@@ -6361,7 +6383,6 @@ a.vc__th{display:grid}
     if (op.t === 's' || op.t === 'xs') { c.lineWidth = op.w; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(p); } else c.fill(p);
     c.restore();
   };
-  /* la même forme en SVG, pour l'icône glissée dans le texte */
   const shapeSVG = (ops) => {
     const el = ops.map((op) => {
       const col = op.t[0] === 'x' ? '#000' : '#fff', tr = op.m ? ` transform="matrix(${[op.m.a, op.m.b, op.m.c, op.m.d, op.m.e, op.m.f].join(' ')})"` : '';
@@ -6372,120 +6393,35 @@ a.vc__th{display:grid}
     const id = 'ppm' + Math.random().toString(36).slice(2, 7);
     return `<svg viewBox="50 34 300 446" aria-hidden="true"><mask id="${id}">${el}</mask><rect x="0" y="0" width="400" height="500" fill="currentColor" mask="url(#${id})"/></svg>`;
   };
-
-  /* ===== Silhouette détaillée : on peint une « photo » en niveaux de gris, les particules suivent sa lumière ===== */
-  const HEAD = 'M200 70C247 70 276 106 277 158C278 196 270 222 258 244C246 266 224 288 200 290C176 288 154 266 142 244C130 222 122 196 123 158C124 106 153 70 200 70Z';
-  const NECK = 'M170 248L230 248L238 336C222 348 178 348 162 336Z';
-  const BODY = 'M162 322C144 338 112 346 80 354C44 364 24 392 18 440L12 520L388 520L382 440C376 392 356 364 320 354C288 346 256 338 238 322Z';
-  const EARS = [[121, 182, -.08], [279, 182, .08]];
-  const drawBustMask = (c) => {
-    c.fillStyle = '#fff';
-    [HEAD, NECK, BODY].forEach((d) => c.fill(new Path2D(d)));
-    EARS.forEach(([x, y, r]) => { c.beginPath(); c.ellipse(x, y, 11, 25, r, 0, Math.PI * 2); c.fill(); });
-  };
-  const drawBustLight = (c) => {
-    const soft = (x, y, rx, ry, v, a, r = 0) => {
-      c.save(); c.globalCompositeOperation = 'source-atop'; c.translate(x, y); c.rotate(r); c.scale(1, ry / rx);
-      const g = c.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(${v},${v},${v},${a})`); g.addColorStop(1, `rgba(${v},${v},${v},0)`);
-      c.fillStyle = g; c.fillRect(-rx, -rx, rx * 2, rx * 2); c.restore();
-    };
-    let g = c.createLinearGradient(80, 0, 340, 0); g.addColorStop(0, '#b4b4b4'); g.addColorStop(1, '#2c2c2c');
-    c.fillStyle = g; c.fill(new Path2D(BODY));
-    g = c.createLinearGradient(160, 0, 240, 0); g.addColorStop(0, '#9a9a9a'); g.addColorStop(1, '#3a3a3a');
-    c.fillStyle = g; c.fill(new Path2D(NECK));
-    EARS.forEach(([x, y, r], i) => { c.fillStyle = i ? '#4a4a4a' : '#8a8a8a'; c.beginPath(); c.ellipse(x, y, 11, 25, r, 0, Math.PI * 2); c.fill(); });
-    g = c.createRadialGradient(170, 132, 6, 186, 168, 180); g.addColorStop(0, '#f4f4f4'); g.addColorStop(.42, '#b0b0b0'); g.addColorStop(.8, '#4a4a4a'); g.addColorStop(1, '#1c1c1c');
-    c.fillStyle = g; c.fill(new Path2D(HEAD));
-    // crâne rasé : reflet sur le haut
-    soft(168, 104, 40, 24, 255, .6, -.3); soft(268, 168, 30, 64, 0, .38);
-    // arcades, orbites, regard
-    soft(174, 166, 27, 8, 255, .5); soft(228, 166, 22, 7, 255, .22);
-    soft(174, 186, 24, 14, 0, .85); soft(227, 186, 24, 14, 0, .9);
-    soft(174, 183, 15, 3.4, 0, .95); soft(227, 183, 15, 3.4, 0, .95);
-    soft(171, 187, 3.2, 3.2, 255, 1); soft(223, 187, 3, 3, 255, .85);
-    soft(168, 206, 18, 8, 255, .22);
-    // nez
-    soft(196, 208, 6, 26, 255, .7); soft(212, 216, 9, 24, 0, .75); soft(198, 231, 10, 8, 255, .75);
-    soft(190, 239, 5, 3.4, 0, 1); soft(209, 239, 5, 3.4, 0, 1); soft(200, 247, 16, 4.5, 0, .6);
-    // bouche, menton
-    soft(200, 252, 19, 4.5, 0, .4); soft(200, 258, 23, 3, 0, 1); soft(196, 265, 15, 5, 255, .55);
-    soft(200, 273, 13, 4.5, 0, .55); soft(194, 283, 16, 7, 255, .45);
-    // pommettes, joue dans l'ombre, oreilles
-    soft(158, 214, 17, 24, 255, .38); soft(248, 224, 20, 38, 0, .6);
-    soft(123, 182, 4, 13, 0, .5); soft(277, 182, 4, 13, 0, .6);
-    // cou : ombre sous la mâchoire, muscles, pomme d'Adam, creux du sternum
-    c.save(); c.globalCompositeOperation = 'source-atop';
-    g = c.createLinearGradient(0, 248, 0, 300); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    c.fillStyle = g; c.fillRect(150, 248, 100, 52); c.restore();
-    soft(183, 302, 5, 40, 0, .25, -.35); soft(218, 302, 5, 40, 0, .38, .35); soft(200, 302, 6, 9, 255, .26); soft(200, 334, 9, 5, 0, .5);
-    // t-shirt col rond, épaules, plis
-    c.save(); c.globalCompositeOperation = 'source-atop'; c.strokeStyle = '#d6d6d6'; c.lineWidth = 9;
-    c.stroke(new Path2D('M160 327C175 352 225 352 240 327')); c.restore();
-    soft(200, 358, 42, 6, 0, .35); soft(96, 370, 62, 20, 255, .38); soft(318, 376, 62, 26, 0, .38);
-    soft(132, 432, 6, 52, 0, .26, .5); soft(266, 426, 6, 56, 0, .32, -.5); soft(206, 452, 5, 40, 0, .18); soft(150, 420, 70, 60, 255, .12);
-  };
-
-  /* ===== Échantillonnage ===== */
-  const raster = (draw) => {
+  /* points d'une forme, avec un peu d'épaisseur pour tourner en 3D elle aussi */
+  const shapeSet = (ops) => {
     const o = document.createElement('canvas'); o.width = W0; o.height = H0;
-    const c = o.getContext('2d', { willReadFrequently: true }); draw(c);
-    return c.getImageData(0, 0, W0, H0).data;
-  };
-  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const sampleSet = (mask, dens, isMe) => {
-    const A = (x, y) => (x < 0 || y < 0 || x >= W0 || y >= H0) ? 0 : mask[(y * W0 + x) * 4 + 3] > 127;
-    const cand = [];
-    for (let i = 0; i < W0 * H0; i++) if (mask[i * 4 + 3] > 127) cand.push(i);
+    const c = o.getContext('2d', { willReadFrequently: true }); c.fillStyle = '#fff'; c.strokeStyle = '#fff'; ops.forEach((op) => apply(c, op));
+    const d = c.getImageData(0, 0, W0, H0).data, A = (x, y) => x >= 0 && y >= 0 && x < W0 && y < H0 && d[(y * W0 + x) * 4 + 3] > 127;
+    const cand = []; for (let i = 0; i < W0 * H0; i++) if (d[i * 4 + 3] > 127) cand.push(i);
     const pts = []; let guard = 0;
     while (pts.length < N && guard++ < 3e6) {
       const i = cand[(Math.random() * cand.length) | 0], x = i % W0, y = (i / W0) | 0;
       const edge = !A(x - 2, y) || !A(x + 2, y) || !A(x, y - 2) || !A(x, y + 2);
-      if (Math.random() < dens(i, x, y, edge)) {
-        const px = x + Math.random(), py = y + Math.random();
-        let z = .2;
-        if (isMe) { const u = (px - 200) / 77, v = (py - 180) / 110; z = py < 300 ? Math.sqrt(Math.max(0, 1 - u * u - v * v)) : .15; }
-        pts.push({ x: px, y: py, z, head: isMe && py < 292, a: edge ? 1 : 0, k: (Math.random() - .5) * 60 });
-      }
+      if (Math.random() < (edge ? 1 : .36)) pts.push({ x: x + Math.random(), y: y + Math.random(), z: (Math.random() - .5) * 26, a: edge ? 1 : .6, k: x + (Math.random() - .5) * 60 });
     }
-    return pts.sort((a, b) => (a.x + a.k) - (b.x + b.k));
-  };
-  const SETS = {};
-  let builtFor = null;
-  const build = () => {
-    const lightP = getComputedStyle(document.documentElement).colorScheme !== 'dark';   // particules claires sur cadre sombre
-    if (builtFor === lightP) return; builtFor = lightP;
-    const m = raster(drawBustMask), L = raster(drawBustLight);
-    SETS.me = sampleSet(m, (i, x, y, edge) => {
-      const fade = 1 - smooth(420, 500, y);
-      if (edge) return .9 * fade;
-      const l = L[i * 4] / 255, body = y > 300 ? .42 : 1;
-      return (lightP ? .015 + .95 * l ** 2.1 : .03 + .9 * (1 - l) ** 1.7) * fade * body;
-    }, true);
-    if (!SETS.plume) for (const k in SHAPES) {
-      const msk = raster((c) => { c.fillStyle = '#fff'; c.strokeStyle = '#fff'; SHAPES[k].forEach((op) => apply(c, op)); });
-      SETS[k] = sampleSet(msk, (i, x, y, edge) => edge ? 1 : .36, false);
-    }
+    return pts.sort((a, b) => a.k - b.k);
   };
 
-  /* ===== Mots-clés ===== */
+  /* ===== Mots-clés (les autres arriveront avec leurs visuels) ===== */
   const KW = [
-    { w: ['graphiste'], cut: 3, shape: 'plume', fx: 'sel' },
-    { w: ['monteur', 'vidéo'], shape: 'clap', fx: 'box' },
-    { w: ['motion', 'design'], shape: 'courbe', fx: 'key' },
-    { w: ['Radio', 'Classique'], shape: 'notes', fx: 'box', img: 'img/thumbs/radio-classique.webp' },
-    { w: ['ParisianVibe'], cut: 8, shape: 'eiffel', fx: 'sel', img: 'img/thumbs/parisianvibe.webp' },
-    { w: ["l'AFP"], cut: 2, shape: 'globe', fx: 'key', img: 'img/thumbs/afp.webp' },
-    { w: ['innovante'], cut: 4, shape: 'ampoule', fx: 'sel' }
+    { w: ['monteur', 'vidéo'], shape: 'clap' },
+    { w: ['motion', 'design'], shape: 'courbe' },
+    { w: ['innovante'], cut: 4, shape: 'ampoule' }
   ];
   const ws = [...phrase.querySelectorAll('.w')];
-  const norm = (s) => s.replace(/[’]/g, "'");
   let from = 0;
-  KW.forEach((k, n) => {
-    const i = ws.findIndex((el, j) => j >= from && k.w.every((t, q) => ws[j + q] && norm(ws[j + q].textContent) === t));
+  KW.forEach((k) => {
+    const i = ws.findIndex((el, j) => j >= from && k.w.every((t, q) => ws[j + q] && ws[j + q].textContent.replace(/’/g, "'") === t));
     if (i < 0) return;
     k.end = i + k.w.length - 1; from = k.end + 1;
     const first = ws[i], last = ws[k.end];
-    const kw = document.createElement('span'); kw.className = `kw fx-${k.fx}`;
+    const kw = document.createElement('span'); kw.className = 'kw';
     first.before(kw);
     let node = first;
     while (node) { const next = node.nextSibling; kw.appendChild(node); if (node === last) break; node = next; }
@@ -6493,75 +6429,69 @@ a.vc__th{display:grid}
     med.className = 'kw-m' + (k.img ? ' kw-m--img' : '');
     med.style.setProperty('--mw', k.img ? '1.9em' : '.8em');
     med.innerHTML = k.img ? `<img src="${k.img}" alt="" decoding="async" loading="lazy" draggable="false">` : shapeSVG(SHAPES[k.shape]);
-    if (k.cut) {   // le mot s'ouvre en deux
-      const t = first.textContent; first.textContent = t.slice(0, k.cut);
-      first.append(med, document.createTextNode(t.slice(k.cut)));
-    } else { med.classList.add('kw-m--gap'); ws[i + 1].before(med); }
-    const sup = document.createElement('sup'); sup.className = 'kw-n'; sup.textContent = `${n + 1})`;
-    kw.appendChild(sup);
+    if (k.cut) { const t = first.textContent; first.textContent = t.slice(0, k.cut); first.append(med, document.createTextNode(t.slice(k.cut))); }
+    else { med.classList.add('kw-m--gap'); ws[i + 1].before(med); }
     k.el = kw; k.label = k.w.join(' ');
   });
   const KWS = KW.filter((k) => k.el);
 
-  /* la tête de lecture du texte : sur ordinateur, elle marque un temps sur chaque mot-clé */
+  /* tête de lecture du texte : sur ordinateur, elle marque un temps sur chaque mot-clé */
   window.ppHead = (wp, mobile, n) => {
     if (mobile || !KWS.length) return wp * (n + 3);
-    const p = wp / 1.08, A = [[0, 0], ...KWS.map((k, j) => [.08 + j * .112, k.end + 1.3]), [.97, n + 3]];
+    const p = wp / 1.08, A = [[0, 0], ...KWS.map((k, j) => [.14 + j * (.62 / Math.max(1, KWS.length - 1)), k.end + 1.3]), [.97, n + 3]];
     for (let j = 1; j < A.length; j++) if (p <= A[j][0]) { const [p0, h0] = A[j - 1], [p1, h1] = A[j]; return h0 + (h1 - h0) * (p - p0) / (p1 - p0); }
     return n + 3;
   };
-  let step = -2;
+  let step = -1, SETS = null;
   window.ppStep = (head) => {
     let s = -1;
-    KWS.forEach((k, j) => { const seen = head >= k.end + .6; k.el.classList.toggle('is-seen', seen); if (seen) s = j; });
-    if (s === KWS.length - 1 && head > KWS[s].end + 8) s = -1;
-    KWS.forEach((k, j) => k.el.classList.toggle('is-on', j === s));
+    KWS.forEach((k, j) => { const seen = head >= k.end + .6; k.el.classList.toggle('is-seen', seen); if (seen && head < k.end + 9) s = j; });
     setStep(s);
+  };
+  const setStep = (s) => {
+    if (s === step) return;
+    step = s;
+    tag.textContent = s < 0 ? 'portrait' : KWS[s].label;
+    cnt.textContent = s < 0 ? '4:5' : `0${s + 1} / 0${KWS.length}`;
+    if (!P.length) return;
+    const now = performance.now() / 1000;
+    P.forEach((p) => { p.go = now + (reduce ? 0 : Math.random() * .3 + (p.y / H0) * .25); p.kick = true; });
   };
 
   /* ===== Particules ===== */
   const P = [];
-  const setStep = (s) => {
-    if (s === step || !SETS.me) { if (!SETS.me) step = s; return; }
-    step = s;
-    const set = s < 0 ? SETS.me : SETS[KWS[s].shape], now = performance.now() / 1000;
-    P.forEach((p, i) => { p.nt = set[i % set.length]; p.at = now + (reduce ? 0 : Math.random() * .3 + (p.y / H0) * .25); });
-    tag.textContent = s < 0 ? 'portrait' : `${s + 1}) ${KWS[s].label}`;
-    cnt.textContent = s < 0 ? '4:5' : `0${s + 1} / 0${KWS.length}`;
-  };
   const init = () => {
-    build();
-    const set = SETS.me;
-    for (let i = 0; i < N; i++) {
-      const q = set[i % set.length];
-      P.push({ x: W0 / 2 + (Math.random() - .5) * 400, y: H0 / 2 + (Math.random() - .5) * 500, vx: 0, vy: 0, tx: q.x, ty: q.y, z: q.z, head: q.head, a: q.a, nt: null, at: 0, ph: Math.random() * 6.28, r: .8 + Math.random() * .45 });
+    SETS = {}; for (const k in SHAPES) SETS[k] = shapeSet(SHAPES[k]);
+    for (let j = 0; j < N; j++) {
+      const i = meOrder[j];
+      P.push({ me: PTS[i], j, x: W0 / 2 + (Math.random() - .5) * 400, y: H0 / 2 + (Math.random() - .5) * 500, vx: 0, vy: 0, cur: -1, go: 0, kick: false, ph: Math.random() * 6.28, r: .8 + Math.random() * .4 });
     }
-    const s = step; step = -2; setStep(s === -2 ? -1 : s);
+    const now = performance.now() / 1000; P.forEach((p) => { p.go = now; });
   };
 
-  let W = 0, H = 0, S = 1, DPR = 1, fg = '#f8f3e3', card = '#252422';
-  const colors = () => { fg = getComputedStyle(cv).color; card = getComputedStyle(box).backgroundColor; };
+  let W = 0, H = 0, S = 1, DPR = 1, fg = '#f8f3e3', card = '#252422', lightP = true;
+  const colors = () => {
+    fg = getComputedStyle(cv).color; card = getComputedStyle(box).backgroundColor;
+    lightP = getComputedStyle(document.documentElement).colorScheme !== 'dark';   // points clairs sur cadre sombre
+  };
   const resize = () => {
     const r = box.getBoundingClientRect(); if (!r.width) return;
     DPR = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; S = W / W0;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); colors();
   };
   new ResizeObserver(resize).observe(box);
-  new MutationObserver(() => {
-    colors(); if (!P.length) return;
-    build(); const s = step; step = -2; setStep(s);
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(colors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  /* souris : la tête suit le curseur, les particules s'écartent ; clic = onde de choc */
+  /* souris : le buste tourne vers le curseur, les points s'écartent ; clic = onde de choc */
   const mouse = { x: -999, y: -999, in: false, gx: 0, gy: 0, tx: null, ty: 0 };
   const toLocal = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / S, (e.clientY - r.top) / S]; };
   about.addEventListener('pointermove', (e) => {
     const [x, y] = toLocal(e); mouse.x = x; mouse.y = y;
     mouse.in = x > -40 && y > -40 && x < W0 + 40 && y < H0 + 40;
-    mouse.tx = (e.clientX / innerWidth - .5) * 2; mouse.ty = (e.clientY / innerHeight - .5) * 2;
+    mouse.tx = Math.max(-1, Math.min(1, (e.clientX / innerWidth - .5) * 2.4)); mouse.ty = (e.clientY / innerHeight - .5) * 2;
     if (x >= 0 && y >= 0 && x <= W0 && y <= H0) {
       box.style.setProperty('--mx', `${x / W0 * 100}%`); box.style.setProperty('--my', `${y / H0 * 100}%`);
-      if (!reduce) { box.style.setProperty('--ry', `${(x / W0 - .5) * 9}deg`); box.style.setProperty('--rx', `${-(y / H0 - .5) * 9}deg`); }
+      if (!reduce) { box.style.setProperty('--ry', `${(x / W0 - .5) * 8}deg`); box.style.setProperty('--rx', `${-(y / H0 - .5) * 8}deg`); }
     }
   });
   box.addEventListener('pointerleave', () => {
@@ -6573,47 +6503,73 @@ a.vc__th{display:grid}
     for (const p of P) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1; if (d < 180) { const f = (1 - d / 180) * 14; p.vx += dx / d * f; p.vy += dy / d * f; } }
   });
 
+  const B = [[], [], []];   // trois niveaux d'intensité
   const frame = (now) => {
     requestAnimationFrame(frame);
     if (about.hidden || !W) return;
     if (!P.length) init();
     const r = box.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
-    const t = now / 1000, me = step < 0;
-    const idle = reduce ? 0 : Math.sin(t * .45) * .35;
-    mouse.gx += ((mouse.tx ?? idle) - mouse.gx) * .05; mouse.gy += ((mouse.tx == null ? 0 : mouse.ty) - mouse.gy) * .05;
-    const breathe = reduce ? 0 : Math.sin(t * 1.3) * 1.4, float = reduce ? 0 : Math.sin(t * .8) * 4;
-    hint.style.opacity = mouse.in || !me ? 0 : .6;
+    const t = now / 1000;
+    const idle = reduce ? 0 : Math.sin(t * .35) * .45;
+    mouse.gx += ((mouse.tx ?? idle) - mouse.gx) * .045; mouse.gy += ((mouse.tx == null ? 0 : mouse.ty) - mouse.gy) * .045;
+    const breathe = reduce ? 0 : Math.sin(t * 1.3) * .012;
+    hint.style.opacity = mouse.in || step >= 0 ? 0 : .6;
+
+    // rotation du buste (lacet + tangage), la tête tourne plus que les épaules
+    const yaw = .3 + mouse.gx * .5, pitch = -.06 - mouse.gy * .2;
+    const sYaw = mouse.gx * .5, sPitch = -mouse.gy * .25, scy = Math.cos(sYaw), ssy = Math.sin(sYaw), scp = Math.cos(sPitch), ssp = Math.sin(sPitch);
+    B[0].length = B[1].length = B[2].length = 0;
+    const R2 = MOUSE_R * MOUSE_R;
+    for (const p of P) {
+      if (p.go && t >= p.go) {
+        p.cur = step; p.go = 0;
+        if (p.kick && !reduce) { p.vx += (Math.random() - .5) * 9; p.vy += (Math.random() - .5) * 9 - 3; }
+        p.kick = false;
+      }
+      let X, Y, lum, size;
+      if (p.cur < 0 || !SETS) {
+        const q = p.me, a = yaw * q.turn, ca = Math.cos(a), sa = Math.sin(a), pb = pitch * q.turn, cb = Math.cos(pb), sb = Math.sin(pb);
+        const by = q.y + (q.y < -1.2 ? breathe * (q.y + 1.2) * -8 : 0);
+        // lacet autour de l'axe vertical, puis tangage autour du cou
+        let x = q.x * ca + q.z * sa, z = -q.x * sa + q.z * ca, y = by;
+        let y2 = (y + .7) * cb - z * sb - .7, z2 = (y + .7) * sb + z * cb; y = y2; z = z2;
+        let nx = q.nx * ca + q.nz * sa, nz = -q.nx * sa + q.nz * ca, ny = q.ny;
+        const ny2 = ny * cb - nz * sb; nz = ny * sb + nz * cb; ny = ny2;
+        const persp = FOCAL / (FOCAL - z);
+        X = CX + x * UNIT * persp; Y = CY - y * UNIT * persp;
+        const facing = nz;                                   // face visible ?
+        if (facing < -.15) { p.hide = true; } else p.hide = false;
+        const diff = Math.max(0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]);
+        const rim = (1 - Math.min(1, Math.abs(facing))) ** 3;
+        lum = lightP ? .02 + .98 * diff ** 2.3 : .95 - .9 * diff ** .9;
+        lum = Math.min(1, lum + .85 * rim) * q.fade;
+        if (lum < q.th) p.hide = true;                       // le volume se lit par la densité des points
+        size = (.75 + .7 * lum) * persp;
+      } else {
+        const set = SETS[KWS[p.cur].shape], q = set[p.j % set.length];
+        const dx = q.x - 200, dy = q.y - 260;
+        const x = dx * scy + q.z * ssy, z0 = -dx * ssy + q.z * scy, y = dy * scp - z0 * ssp, z = dy * ssp + z0 * scp;
+        const persp = 600 / (600 - z);
+        X = 200 + x * persp; Y = 260 + y * persp + (reduce ? 0 : Math.sin(t * .8) * 4);
+        lum = q.a; size = 1.25 * persp; p.hide = false;
+      }
+      if (!reduce) { X += Math.sin(t * 1.7 + p.ph) * .25; Y += Math.cos(t * 1.3 + p.ph) * .25; }
+      p.vx += (X - p.x) * .1; p.vy += (Y - p.y) * .1;
+      if (mouse.in) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / MOUSE_R) ** 2 * 5.5; p.vx += dx / d * f; p.vy += dy / d * f; size *= 1 + .8 * (1 - d / MOUSE_R); }
+      }
+      p.vx *= .8; p.vy *= .8; p.x += p.vx; p.y += p.vy;
+      if (p.hide || lum < .04) continue;
+      p.s = Math.max(1 / S, size * p.r);
+      B[lum > .66 ? 2 : lum > .33 ? 1 : 0].push(p);
+    }
 
     ctx.setTransform(DPR * S, 0, 0, DPR * S, 0, 0);
-    ctx.globalAlpha = reduce ? 1 : .34; ctx.fillStyle = card; ctx.fillRect(0, 0, W0, H0);
+    ctx.globalAlpha = reduce ? 1 : .36; ctx.fillStyle = card; ctx.fillRect(0, 0, W0, H0);
     ctx.fillStyle = fg;
-    const sz = Math.max(1 / S, 1.12), R2 = MOUSE_R * MOUSE_R;
-    for (let pass = 0; pass < 2; pass++) {
-      ctx.globalAlpha = pass ? 1 : .62;
-      for (const p of P) {
-        if (p.nt && t >= p.at) {   // nouvelle forme : chaque particule part à son tour, avec un petit élan
-          const q = p.nt; p.tx = q.x; p.ty = q.y; p.z = q.z; p.head = q.head; p.a = q.a; p.nt = null;
-          if (!reduce) { p.vx += (Math.random() - .5) * 9; p.vy += (Math.random() - .5) * 9 - 3; }
-        }
-        if (p.a !== pass) continue;
-        let X, Y;
-        if (me) {
-          X = p.tx + mouse.gx * (p.head ? 4 + 13 * p.z : -3);
-          Y = p.ty + mouse.gy * (p.head ? 7 * p.z : 0) + (p.head ? breathe * .5 : breathe * (p.ty - 300) / 200);
-        } else { X = p.tx + mouse.gx * 7; Y = p.ty + mouse.gy * 5 + float; }
-        if (!reduce) { X += Math.sin(t * 1.7 + p.ph) * .3; Y += Math.cos(t * 1.3 + p.ph) * .3; }
-        p.vx += (X - p.x) * .07; p.vy += (Y - p.y) * .07;
-        let k = sz * p.r * (me ? .85 + .6 * p.z : 1.1);
-        if (mouse.in) {
-          const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-          if (d2 < R2 * 2.2) { const d = Math.sqrt(d2) || 1; k *= 1 + .8 * Math.max(0, 1 - d / (MOUSE_R * 1.48));
-            if (d2 < R2) { const f = (1 - d / MOUSE_R) ** 2 * 5.5; p.vx += dx / d * f; p.vy += dy / d * f; } }
-        }
-        p.vx *= .82; p.vy *= .82; p.x += p.vx; p.y += p.vy;
-        ctx.fillRect(p.x - k / 2, p.y - k / 2, k, k);
-      }
-    }
+    [.3, .62, 1].forEach((a, i) => { ctx.globalAlpha = a; for (const p of B[i]) ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s); });
     ctx.globalAlpha = 1;
   };
   requestAnimationFrame(frame);
