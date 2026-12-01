@@ -333,8 +333,8 @@ body.is-mob #scene,body.is-mob .modes,body.is-mob .fx-btn,body.is-mob .fx,body.i
 
 /* ---------- Page à propos ---------- */
 /* Profil : photo + nom fixes à gauche, texte qui s'allume au scroll à droite */
-.ab-me{position:relative;height:250vh;padding-top:calc(var(--top) + 60px)}
-.ab-me__sticky{position:sticky;top:calc(var(--top) + 60px);height:auto;display:grid;grid-template-columns:minmax(240px,36%) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center}
+.ab-me{position:relative;height:420vh;padding-top:calc(var(--top) + 60px)}
+.ab-me__sticky{position:sticky;top:calc(var(--top) + 60px);height:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center}
 .ab-me__left{display:flex;flex-direction:column;gap:14px;min-width:0}
 .ab-me__left .ab-photo{align-items:flex-start}
 .ab-me__left .ab-photo__img{--ps:1;aspect-ratio:4/5;clip-path:none;filter:grayscale(1);transition:transform .5s var(--ease-out),filter .6s;height:min(60vh,600px);width:auto;max-width:100%;max-height:none}
@@ -349,16 +349,23 @@ body.is-mob #scene,body.is-mob .modes,body.is-mob .fx-btn,body.is-mob .fx,body.i
 .ab-me__right .ab-phrase p{margin:0}
 .ab-phrase .w.k{font-weight:700;letter-spacing:-.03em}
 /* Portrait en particules (pas de photo : une silhouette, puis le logo AV au scroll) */
-.ab-pp__box{position:relative;display:block;height:min(60vh,600px);width:auto;aspect-ratio:4/5;max-width:100%;touch-action:pan-y;cursor:crosshair;color:var(--fg)}
+.ab-pp__box{position:relative;display:block;height:clamp(380px,calc(100vh - var(--top) - var(--bottom) - 200px),780px);height:clamp(380px,calc(100dvh - var(--top) - var(--bottom) - 200px),780px);width:auto;aspect-ratio:4/5;max-width:min(100%,46vw);
+  border-radius:16px;overflow:hidden;background:var(--fg);color:var(--bg);box-shadow:0 30px 60px -18px var(--shadow),0 0 0 1px var(--line-strong);
+  touch-action:pan-y;cursor:crosshair;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease-out)}
 .ab-pp__box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ab-me__left .ab-pp .ab-pp__cap{display:flex;justify-content:space-between;gap:12px;align-self:stretch;max-width:min(48vh,480px)}
-.ab-pp__cap b{font-weight:500;font-variant-numeric:tabular-nums}
+.ab-pp__box::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 110px rgba(0,0,0,.38)}
+.ab-pp__box::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,38%),color-mix(in srgb,var(--bg) 13%,transparent),transparent 46%);transition:background .2s}
+.ab-pp__l{position:absolute;z-index:2;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bg);opacity:.6;pointer-events:none}
+.ab-pp__l--tl{left:14px;top:12px}
+.ab-pp__l--bl{left:14px;bottom:12px;font-weight:500;letter-spacing:.02em;text-transform:none;font-size:12px}
+.ab-pp__l--br{right:14px;bottom:12px;font-variant-numeric:tabular-nums}
+.ab-pp__l--tr{right:14px;top:12px;font-variant-numeric:tabular-nums}
 @media (max-width:760px){
   .ab-me{height:auto;padding-top:0}
   .ab-me__sticky{position:static;height:auto;grid-template-columns:1fr;padding-block:calc(var(--top) + 90px) 40px}
   .ab-me__left .ab-photo{max-width:min(320px,78vw)}
   .ab-me__left .ab-photo__img{height:auto;width:100%;aspect-ratio:4/5}
-  .ab-pp__box{height:auto;width:min(300px,72vw)}
+  .ab-pp__box{height:auto;width:min(380px,88vw);max-width:none}
   .ab-me__left .ab-name{font-size:clamp(56px,17vw,96px)}
 }
 
@@ -2007,8 +2014,12 @@ a.vc__th{display:grid}
       <div class="ab-me__sticky">
         <div class="ab-me__left">
           <figure class="ab-photo ab-pp" id="portrait" aria-label="Portrait d'Achille Valleur : une silhouette en particules qui devient le logo AV">
-            <span class="ab-pp__box"><canvas id="ppCv" aria-hidden="true"></canvas></span>
-            <figcaption class="ab-pp__cap"><span id="ppHint">bougez la souris · cliquez</span><b id="ppPct">00</b></figcaption>
+            <span class="ab-pp__box"><canvas id="ppCv" aria-hidden="true"></canvas>
+              <span class="ab-pp__l ab-pp__l--tl" id="ppTag">portrait</span>
+              <span class="ab-pp__l ab-pp__l--tr">4:5</span>
+              <span class="ab-pp__l ab-pp__l--bl" id="ppHint">bougez la souris · cliquez</span>
+              <span class="ab-pp__l ab-pp__l--br" id="ppPct">00</span>
+            </span>
           </figure>
           <p class="ab-name" id="abName">Achille Valleur</p>
           <p class="ab-role">graphisme · motion design · montage vidéo — paris</p>
@@ -3341,7 +3352,7 @@ a.vc__th{display:grid}
     const mobile = window.innerWidth <= 760;
     let wp;
     if (mobile) { const r = phrase.getBoundingClientRect(); wp = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.2), 0, 1); }
-    else { const ms = meSec.firstElementChild; wp = clamp(y / Math.max(1, meSec.offsetHeight - ms.offsetHeight - (parseFloat(getComputedStyle(meSec).paddingTop) || 0)), 0, 1) * 1.08; }
+    else { const ms = meSec.firstElementChild; wp = clamp(y / Math.max(1, (meSec.offsetHeight - ms.offsetHeight - (parseFloat(getComputedStyle(meSec).paddingTop) || 0)) * .45), 0, 1) * 1.08; }
     if (Math.abs(wp - lastWp) > 0.0008) {
       lastWp = wp;
       const head = wp * (words.length + 3);
@@ -6255,11 +6266,11 @@ a.vc__th{display:grid}
   const cv = document.getElementById('ppCv');
   if (!cv) return;
   const ctx = cv.getContext('2d'), box = cv.parentElement, about = document.getElementById('about'), me = document.getElementById('abMe');
-  const hint = document.getElementById('ppHint'), pct = document.getElementById('ppPct');
+  const hint = document.getElementById('ppHint'), pct = document.getElementById('ppPct'), tag = document.getElementById('ppTag');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse = matchMedia('(hover: none), (pointer: coarse)').matches;
   if (coarse) hint.textContent = 'touchez · faites défiler';
-  const N = coarse ? 2800 : 4400, W0 = 400, H0 = 500, MOUSE_R = 62;
+  const N = coarse ? 3200 : 5200, W0 = 400, H0 = 500, MOUSE_R = 62;
 
   /* Formes : buste chauve (crâne, oreilles, cou, épaules) et logo AV (tracés de favicon.svg) */
   const HEAD = new Path2D('M200 92C243 92 270 124 270 170C270 204 261 228 248 245C236 261 219 272 200 273C181 272 164 261 152 245C139 228 130 204 130 170C130 124 157 92 200 92Z');
@@ -6302,7 +6313,7 @@ a.vc__th{display:grid}
     else if (reg === 2) light = y < 268 ? .05 : .3;
     else if (reg === 4) light = .3;
     else light = .55 - .35 * (x - 200) / 190;
-    return (.08 + .46 * (dark ? light : 1 - light)) * fade;   // en mode nuit, la matière est la lumière
+    return (.08 + .46 * (dark ? light : 1 - light)) * fade;   // particules claires : la matière est la lumière
   };
   const sample = (m, isLogo, dark) => {
     const pts = []; let guard = 0;
@@ -6316,10 +6327,11 @@ a.vc__th{display:grid}
   };
 
   const P = [];
-  let W = 0, H = 0, S = 1, DPR = 1, fg = '#252422', built = false;
+  let W = 0, H = 0, S = 1, DPR = 1, fg = '#f8f3e3', card = '#252422', built = false;
   const build = () => {
-    const dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
-    fg = getComputedStyle(cv).color;
+    // le cadre prend la couleur du texte, les particules celle du fond : particules claires en mode jour
+    const dark = getComputedStyle(document.documentElement).colorScheme !== 'dark';
+    fg = getComputedStyle(cv).color; card = getComputedStyle(box).backgroundColor;
     const home = sample(mBust, false, dark), logo = sample(mLogo, true, dark);
     for (let i = 0; i < N; i++) {
       const h = home[i % home.length], l = logo[i % logo.length];
@@ -6344,8 +6356,15 @@ a.vc__th{display:grid}
     const [x, y] = toLocal(e); mouse.x = x; mouse.y = y;
     mouse.in = x > -40 && y > -40 && x < W0 + 40 && y < H0 + 40;
     mouse.tx = (e.clientX / innerWidth - .5) * 2; mouse.ty = (e.clientY / innerHeight - .5) * 2;
+    if (x >= 0 && y >= 0 && x <= W0 && y <= H0) {
+      box.style.setProperty('--mx', `${x / W0 * 100}%`); box.style.setProperty('--my', `${y / H0 * 100}%`);
+      if (!reduce) { box.style.setProperty('--ry', `${(x / W0 - .5) * 9}deg`); box.style.setProperty('--rx', `${-(y / H0 - .5) * 9}deg`); }
+    }
   });
-  box.addEventListener('pointerleave', () => { mouse.in = false; mouse.x = mouse.y = -999; if (coarse) mouse.tx = null; });
+  box.addEventListener('pointerleave', () => {
+    mouse.in = false; mouse.x = mouse.y = -999; if (coarse) mouse.tx = null;
+    box.style.setProperty('--rx', '0deg'); box.style.setProperty('--ry', '0deg');
+  });
   box.addEventListener('pointerdown', (e) => {
     const [x, y] = toLocal(e);
     for (const p of P) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1; if (d < 170) { const f = (1 - d / 170) * 14; p.vx += dx / d * f; p.vy += dy / d * f; } }
@@ -6354,7 +6373,7 @@ a.vc__th{display:grid}
   /* progression : même plage que les mots du profil (bureau) ; sur mobile, la hauteur du portrait */
   const scrollProg = () => {
     const y = about.scrollTop;
-    if (window.innerWidth <= 760) return clamp01(y / Math.max(1, box.offsetHeight * .85));
+    if (window.innerWidth <= 760) return clamp01(y / Math.max(1, box.offsetHeight * .6));   // mobile : fini avant que le cadre ne sorte de l'écran
     const ms = me.firstElementChild;
     return clamp01(y / Math.max(1, me.offsetHeight - ms.offsetHeight - (parseFloat(getComputedStyle(me).paddingTop) || 0)));
   };
@@ -6368,18 +6387,22 @@ a.vc__th{display:grid}
     const r = box.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
     const t = now / 1000;
-    prog += (scrollProg() - prog) * .12;
-    const m = smooth(.12, .72, prog);
+    const mob = window.innerWidth <= 760;
+    prog += (scrollProg() - prog) * .07;
+    // bureau : les mots du profil s'allument d'abord (0 → 45 %), puis la métamorphose prend son temps
+    const m = mob ? smooth(.02, 1, prog) : smooth(.36, .94, prog);
     pct.textContent = String(Math.round(m * 100)).padStart(2, '0');
-    hint.style.opacity = 1 - smooth(.05, .2, prog);
+    hint.style.opacity = .6 * (1 - smooth(.02, .12, m));
+    const tg = m < .5 ? 'portrait' : 'logo'; if (tag.textContent !== tg) tag.textContent = tg;
     const idle = reduce ? 0 : Math.sin(t * .45) * .35;
     mouse.gx += ((mouse.tx ?? idle) - mouse.gx) * .05; mouse.gy += ((mouse.tx == null ? 0 : mouse.ty) - mouse.gy) * .05;
     const breathe = reduce ? 0 : Math.sin(t * 1.3) * 1.4;
 
     ctx.setTransform(DPR * S, 0, 0, DPR * S, 0, 0);
-    ctx.clearRect(0, 0, W0, H0);
+    // traînées : on recouvre l'image précédente au lieu de l'effacer
+    ctx.globalAlpha = reduce ? 1 : .34; ctx.fillStyle = card; ctx.fillRect(0, 0, W0, H0);
     ctx.fillStyle = fg;
-    const sz = Math.max(1.15 / S, 1.55);
+    const sz = Math.max(1.15 / S, 1.45), R2 = MOUSE_R * MOUSE_R;
     for (let pass = 0; pass < 2; pass++) {
       ctx.globalAlpha = pass ? 1 : .55;
       for (const p of P) {
@@ -6392,12 +6415,14 @@ a.vc__th{display:grid}
         let Y = by * turn + (p.ly + mouse.gy * 3) * e + Math.sin(p.ang + t * .6) * sc;
         if (!reduce) { X += Math.sin(t * 1.7 + p.ph) * .35; Y += Math.cos(t * 1.3 + p.ph) * .35; }
         p.vx += (X - p.x) * .085; p.vy += (Y - p.y) * .085;
+        let k = sz * (.8 + .75 * p.z * turn) * (1 + .5 * Math.sin(Math.PI * e));
         if (mouse.in) {
           const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-          if (d2 < MOUSE_R * MOUSE_R) { const d = Math.sqrt(d2) || 1, f = (1 - d / MOUSE_R) ** 2 * 5.5; p.vx += dx / d * f; p.vy += dy / d * f; }
+          if (d2 < R2 * 2.2) { const d = Math.sqrt(d2) || 1; k *= 1 + .9 * Math.max(0, 1 - d / (MOUSE_R * 1.48));
+            if (d2 < R2) { const f = (1 - d / MOUSE_R) ** 2 * 5.5; p.vx += dx / d * f; p.vy += dy / d * f; } }
         }
         p.vx *= .8; p.vy *= .8; p.x += p.vx; p.y += p.vy;
-        ctx.fillRect(p.x, p.y, sz, sz);
+        ctx.fillRect(p.x - k / 2, p.y - k / 2, k, k);
       }
     }
     ctx.globalAlpha = 1;
