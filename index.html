@@ -1261,21 +1261,94 @@ body.is-mob .pj-desk{display:none}
 
 /* Le marque-page dans son carnet */
 /* ───────── SCRAP */
-.sq{--paper:#f1f1ee;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background-color:var(--paper);background-image:linear-gradient(to bottom,rgba(17,17,17,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(17,17,17,.045) 1px,transparent 1px),linear-gradient(to right,rgba(17,17,17,.09) 1px,transparent 1px),linear-gradient(to right,rgba(17,17,17,.045) 1px,transparent 1px);background-size:100% 96px,100% 24px,96px 100%,24px 100%;user-select:none;-webkit-user-select:none;color:#111}
-.sq__mark{position:absolute;left:50%;top:47%;translate:-50% -50%;display:flex;align-items:flex-end;gap:.04em;font-family:Inter,var(--sans);font-weight:800;font-size:clamp(70px,17vw,300px);letter-spacing:-.065em;line-height:.8;pointer-events:none;white-space:nowrap}
-.sq__mark i{display:block;width:.16em;height:.16em;background:#f00;margin-bottom:.02em}
-.sq__tag{position:absolute;left:50%;top:calc(47% + clamp(48px,9vw,160px));translate:-50% 0;margin:0;font-family:Inter,var(--sans);font-size:clamp(13px,1.3vw,20px);font-weight:500;letter-spacing:-.01em;pointer-events:none}
-.sq__c{--rr:var(--r);position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:auto;transform:translate(-50%,-50%) rotate(var(--rr));cursor:grab;touch-action:none;filter:drop-shadow(0 10px 14px rgba(17,17,17,.16));transition:filter .3s,scale .3s var(--ease-out)}
-.sq__c:hover{scale:1.03;filter:drop-shadow(0 16px 22px rgba(17,17,17,.22))}
-.sq__c.is-drag{cursor:grabbing;scale:1.07;filter:drop-shadow(0 26px 30px rgba(17,17,17,.28))}
-.sq__how{position:absolute;left:50%;translate:-50% 0;bottom:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(17,17,17,.55);pointer-events:none}
-body.is-mob .sq{aspect-ratio:4/5}
-body.is-mob .sq__c{--rr:var(--mr);left:calc(var(--mx) * 1%);top:calc(var(--my) * 1%);width:calc(var(--mw) * 1%)}
-body.is-mob .sq__c.is-dk{display:none}
-body.is-mob .sq__mark{font-size:25vw}
-body.is-mob .sq__tag{top:calc(47% + 12vw)}
-body.is-mob .sq__how{display:none}
-.sq__how{white-space:nowrap}
+.sw{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;user-select:none;-webkit-user-select:none;background-color:#bfb9ae;background-image:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.18),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");box-shadow:inset 0 0 120px rgba(0,0,0,.25)}
+.sw.is-in{cursor:none}
+.sw__mur{position:absolute;inset:0}
+.sw__slot{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);transform:translate(-50%,-50%) rotate(var(--r))}
+.sw__p{display:block;width:100%;height:auto;box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 18px -8px rgba(0,0,0,.35);transition:filter .25s,opacity .15s}
+.sw__p--b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate(var(--bx),var(--by)) rotate(var(--rb));filter:saturate(.7) brightness(.92)}
+.sw__p--f{position:relative}
+.sw.is-in .sw__p:hover{filter:brightness(1.06)}
+.sw__p.is-gone{opacity:0;pointer-events:none}
+.sw__p.is-paste{animation:swPaste .55s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes swPaste{from{opacity:0;scale:1.08}}
+.sw__colle{position:absolute;inset:-3%;opacity:0;transition:opacity .4s;background:rgba(255,255,255,.32);clip-path:polygon(0 4%,8% 0,22% 3%,40% 0,58% 4%,76% 1%,100% 5%,97% 30%,100% 55%,96% 78%,100% 100%,70% 96%,44% 100%,20% 95%,0 100%,3% 70%,0 44%,4% 22%)}
+.sw__slot.is-bare .sw__colle{opacity:1}
+.sw__vis{position:absolute;left:0;top:0;width:70px;height:90px;pointer-events:none;z-index:40;opacity:0;transition:opacity .25s}
+.sw.is-in .sw__vis{opacity:1}
+.sw__vis i{position:absolute;width:18%;max-width:34px;min-width:14px;aspect-ratio:1;border:0 solid #fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));transition:border-color .2s}
+.sw__vis i:nth-child(1){left:0;top:0;border-width:3px 0 0 3px}
+.sw__vis i:nth-child(2){right:0;top:0;border-width:3px 3px 0 0}
+.sw__vis i:nth-child(3){left:0;bottom:0;border-width:0 0 3px 3px}
+.sw__vis i:nth-child(4){right:0;bottom:0;border-width:0 3px 3px 0}
+.sw__vis.is-lock i{border-color:#f00}
+.sw__vis.is-snap{animation:swSnap .32s ease-out}
+@keyframes swSnap{40%{scale:.92}}
+.sw__lbl{position:absolute;left:0;top:-26px;white-space:nowrap;font-family:Inter,var(--sans);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#111;background:#fff;padding:4px 7px}
+.sw__vis.is-lock .sw__lbl{background:#f00;color:#fff}
+.sw__flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:45}
+.sw__flash.is-on{animation:swFlash .55s ease-out}
+@keyframes swFlash{0%{opacity:.85}100%{opacity:0}}
+.sw__fly{position:absolute;left:0;top:0;z-index:50;pointer-events:none;box-shadow:0 20px 30px -10px rgba(0,0,0,.45);transform-origin:50% 50%}
+.sw__stamp{position:absolute;z-index:46;translate:-50% -50%;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 13px;background:#fff;color:#111;font-family:Inter,var(--sans);text-transform:uppercase;letter-spacing:.06em;box-shadow:inset 0 0 0 1.5px #111,0 0 0 3px #fff,0 0 0 4.5px #111;animation:swStamp 1.7s cubic-bezier(.2,1.3,.3,1) both}
+.sw__stamp b{font-size:13px;font-weight:600}
+.sw__stamp span{font-size:10px}
+.sw__stamp em{font-style:normal;font-size:9px;font-weight:700;color:#f00;letter-spacing:.14em}
+@keyframes swStamp{0%{opacity:0;scale:2.2;rotate:-24deg}18%{opacity:1;scale:1;rotate:-6deg}80%{opacity:1;scale:1;rotate:-6deg}100%{opacity:0;scale:.96;rotate:-6deg}}
+.sw__hud{position:absolute;left:18px;top:16px;z-index:30;display:flex;align-items:center;gap:12px;pointer-events:none}
+.sw__logo{display:flex;align-items:flex-end;gap:.06em;font-family:Inter,var(--sans);font-weight:800;font-size:22px;letter-spacing:-.05em;line-height:.8;color:#111;background:#fff;padding:7px 9px 6px}
+.sw__logo i{display:block;width:.18em;height:.18em;background:#f00}
+.sw__loc{font-family:Inter,var(--sans);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#111;background:rgba(255,255,255,.85);padding:6px 8px}
+.sw__hint{position:absolute;left:18px;bottom:16px;z-index:30;margin:0;font-family:Inter,var(--sans);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#111;padding:8px 11px;pointer-events:none}
+.sw__reset{position:absolute;left:18px;bottom:52px;z-index:30;font:600 10px/1 Inter,var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;background:#fff;color:#111;border:0;cursor:pointer}
+.sw__col{position:absolute;right:18px;bottom:16px;z-index:30;display:flex;align-items:center;gap:12px;background:#fff;padding:8px 14px 8px 10px;font-family:Inter,var(--sans);color:#111}
+.sw__col.is-bump{animation:swBump .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes swBump{40%{scale:1.12}}
+.sw__stack{position:relative;width:30px;height:40px}
+.sw__stack::before{content:"";position:absolute;inset:0;border:1.5px dashed rgba(17,17,17,.35)}
+.sw__stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;rotate:var(--t);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sw__n{font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.sw__n b{font-size:20px;font-weight:700;letter-spacing:-.03em;margin-right:4px}
+body.is-mob .sw{aspect-ratio:4/5}
+body.is-mob .sw__slot{left:calc(var(--mx) * 1%);top:calc(var(--my) * 1%);width:calc(var(--mw) * 1%)}
+body.is-mob .sw__slot.is-dk{display:none}
+body.is-mob .sw__loc{display:none}
+body.is-mob .sw__hint{font-size:9px;bottom:12px;left:12px;max-width:52%}
+body.is-mob .sw__col{right:12px;bottom:12px}
+.sf{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,90px);align-items:center}
+.sf__txt{display:flex;flex-direction:column;gap:16px;align-items:flex-start;max-width:46ch}
+.sf__txt p{margin:0;font-size:16px;line-height:1.6}
+.sf__txt b{font-weight:700}
+.sf__pocket{min-height:1.6em;font-size:14px!important;opacity:0}
+.sf__pocket.is-on{animation:sfPocket .5s cubic-bezier(.2,1.3,.3,1) forwards}
+.sf__pocket a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@keyframes sfPocket{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.sf__mur{position:relative;display:grid;place-items:center;padding:clamp(28px,5vw,70px) clamp(16px,4vw,60px) clamp(60px,7vw,100px);border-radius:16px;background-color:#bfb9ae;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");box-shadow:inset 0 0 100px rgba(0,0,0,.22);overflow:hidden}
+.sf__fly{position:relative;width:min(100%,400px);background:#fbfaf6;color:#111;font-family:Inter,var(--sans);padding:26px 24px 0;rotate:-1.6deg;box-shadow:0 1px 0 rgba(0,0,0,.06),0 24px 40px -18px rgba(0,0,0,.45)}
+.sf__tape{position:absolute;top:-12px;width:84px;height:26px;background:rgba(240,234,214,.78);box-shadow:0 1px 2px rgba(0,0,0,.12);clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%)}
+.sf__tape--l{left:-18px;rotate:-28deg}
+.sf__tape--r{right:-18px;rotate:24deg}
+.sf__top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sf__logo{display:flex;align-items:flex-end;gap:.06em;font-weight:800;font-size:30px;letter-spacing:-.05em;line-height:.8}
+.sf__logo i{display:block;width:.18em;height:.18em;background:#f00}
+.sf__kick{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-align:right;line-height:1.5;color:#555}
+.sf__h{margin:26px 0 0;font-weight:800;font-size:clamp(40px,4.6vw,58px);letter-spacing:-.055em;line-height:.9}
+.sf__p{margin:14px 0 0;font-size:14px;line-height:1.45;max-width:30ch}
+.sf__qr{display:flex;align-items:flex-end;gap:14px;margin:20px 0 22px}
+.sf__qrc{width:108px;height:108px;flex:none;display:block}
+.sf__qr span{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.45;color:#555}
+.sf__tabs{display:grid;grid-template-columns:repeat(8,1fr);margin:0 -24px;border-top:1.5px dashed rgba(17,17,17,.4)}
+.sf__tab{position:relative;display:grid;place-items:center;height:118px;background:#fbfaf6;color:#111;text-decoration:none;border-left:1.5px dashed rgba(17,17,17,.3);transform-origin:50% 0;cursor:grab;touch-action:none;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.sf__tab:first-child{border-left:0}
+.sf__tab span{writing-mode:vertical-rl;rotate:180deg;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.sf__tab:hover{background:#fff}
+.sf__tab.is-pull{transition:none;cursor:grabbing;z-index:2;box-shadow:0 6px 10px -4px rgba(0,0,0,.3)}
+.sf__tab.is-torn{pointer-events:none;background:transparent;border-left-color:transparent}
+.sf__tab.is-torn span{display:none}
+.sf__tab.is-torn::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:#fbfaf6;clip-path:polygon(0 0,100% 0,100% 60%,85% 100%,68% 55%,50% 95%,32% 50%,15% 100%,0 60%)}
+.sf__fall{position:fixed;z-index:9500;display:grid;place-items:center;background:#fbfaf6;color:#111;pointer-events:none;box-shadow:0 8px 16px -6px rgba(0,0,0,.4);font-family:Inter,var(--sans)}
+.sf__fall span{writing-mode:vertical-rl;rotate:180deg;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+@media (max-width:760px){.sf{grid-template-columns:1fr}.sf__tab{height:96px}.sf__h{font-size:40px}}
 .pp-wrap,.skp,.rr,.vv,.sv,.pn{grid-column:1 / -1;display:flex;flex-direction:column;gap:clamp(22px,3vw,36px)}
 .pp{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(16px,3vw,48px);align-items:start}
 .pp__it{margin:0;display:flex;flex-direction:column;gap:14px;align-items:center;min-width:0}
@@ -3894,16 +3967,22 @@ a.vc__th{display:grid}
     },
     'scrap': {
       title: 'SCRAP', kicker: 'app mobile · expérience immersive', coverFx: 'scrap',
-      /* Couverture : des scraps posés sur la grille de l'app, à attraper et lancer.
-         x, y = centre de la carte (en % du cadre), w = largeur (%), r = rotation ; m = position sur téléphone [x, y, w, r] (absente = carte cachée) */
-      cover: [
-        { k: 'colectivo', x: 13, y: 36, w: 14.5, r: -7, d: 1.2, m: [25, 20, 36, -6] },
-        { k: 'juicy', x: 29, y: 75, w: 15, r: 5, d: .7, m: [26, 81, 34, 5] },
-        { k: 'cuba', x: 41, y: 30, w: 12.5, r: -3, d: 1.5, m: [75, 19, 31, 4] },
-        { k: 'viudas', x: 66, y: 74, w: 14.5, r: 6, d: .9, m: [74, 81, 36, -4] },
-        { k: 'mexico', x: 72, y: 30, w: 13.5, r: -5, d: 1.3 },
-        { k: 'osaka', x: 88, y: 68, w: 11.5, r: 4, d: .8 },
-        { k: 'rexclub', x: 90, y: 22, w: 10.5, r: 8, d: .6 }
+      /* Couverture : le mur. Chaque emplacement colle une affiche devant (f) sur une affiche plus ancienne (b).
+         x, y = centre (en % du cadre), w = largeur (%), r = rotation ; m = [x, y, w] sur téléphone (absente = caché) */
+      wall: [
+        { f: 'juicy', b: 'flea', x: 8, y: 29, w: 15, r: -3, m: [18, 18, 31] },
+        { f: 'viudas', b: 'presence', x: 22, y: 25, w: 14, r: 2, m: [50, 16, 30] },
+        { f: 'rexclub', b: 'white', x: 36, y: 31, w: 15, r: -1.5, m: [82, 19, 31] },
+        { f: 'spirito', b: 'sonda', x: 50, y: 23, w: 13, r: 3, m: [18, 50, 30] },
+        { f: 'citylimits', b: 'rose', x: 63.5, y: 30, w: 14.5, r: -2, m: [50, 52, 31] },
+        { f: 'cuba', b: 'habitat', x: 77, y: 24, w: 14, r: 1.5, m: [82, 49, 30] },
+        { f: 'loquita', b: 'fiasco', x: 92, y: 30, w: 15, r: -3, m: [18, 82, 31] },
+        { f: 'colectivo', b: 'different', x: 14, y: 75, w: 15, r: 2, m: [50, 83, 30] },
+        { f: 'osaka', b: 'kalayaan', x: 29, y: 72, w: 14, r: -2.5, m: [82, 81, 31] },
+        { f: 'goodroom', b: 'ozkan', x: 44, y: 76, w: 14, r: 1 },
+        { f: 'mexico', b: 'sanbimu', x: 58, y: 71, w: 14, r: -1 },
+        { f: 'maldeojo', b: 'saturday', x: 72, y: 76, w: 15, r: 2.5 },
+        { f: 'back2base', b: 'timetable', x: 87, y: 73, w: 15, r: -1.5 }
       ],
       lead: [
         "**SCRAP** est une application qui fait sortir les gens dans leur quartier. Les **affiches de la rue** deviennent des **collections à compléter** : on en capture une avec son téléphone, elle devient un **scrap**, numéroté selon le nombre de personnes qui l’ont trouvée avant nous.",
@@ -3947,10 +4026,11 @@ a.vc__th{display:grid}
         /* Les panneaux à essayer : la version tablette du scrapbook et des collections */
         { panel: true, title: 'Ton scrapbook, ta façon', intro: 'Les scraps se collent sur un carnet, façon **moodboard**. Essayez : attrapez-les, **scotchez**-les, **déchirez**-les en traçant un trait, changez le **papier du fond**.', src: 'scrap/vitrine/embed.html?m=scrapbook', h: 'min(80vh, 720px)', hm: '560px' },
         { panel: true, title: 'Compléter une collection', intro: 'Il manque un scrap aux **Concerts** : capturez-le. La collection se termine et l’app joue sa fin : le **pack** à ouvrir en tirant la languette, en grand, puis la **carte exclusive** holographique, qui réagit à la souris.', src: 'scrap/vitrine/embed.html?m=collections', h: '520px', hm: '600px' },
-        /* Le site vitrine : une seule image, dans son navigateur, et le lien pour l'essayer */
-        { site: true, title: 'Le site vitrine', img: 'img/scrap/scrap-vitrine-accueil-s.webp', big: 'img/scrap/scrap-vitrine-accueil-l.webp', url: 'mustaphajefferson.github.io/experience-immersive', href: 'https://mustaphajefferson.github.io/experience-immersive/', paras: [
-          "Sur ordinateur, l’adresse de l’app ouvre un **site vitrine** qui explique le concept au défilement et le fait **essayer** : attraper les affiches, en capturer une, déchirer un scrap, ouvrir un pack.",
-          "Sur téléphone, la même adresse ouvre directement le **prototype** : vraie caméra, carte de Belleville et compte de démo déjà rempli."
+        /* La fin : une affichette collée au mur, avec un QR code et des languettes à arracher (le lien du prototype) */
+        { flyer: true, title: 'Et maintenant, dehors', href: 'https://mustaphajefferson.github.io/experience-immersive/', paras: [
+          "Sur téléphone, l’adresse ouvre directement le **prototype** : vraie caméra, carte de Belleville et compte de démo déjà rempli.",
+          "Sur ordinateur, elle ouvre le **site vitrine**, qui explique le concept au défilement et le fait **essayer**.",
+          "Scannez le QR code, ou **arrachez une languette**."
         ] }
       ]
     },
@@ -4142,7 +4222,7 @@ a.vc__th{display:grid}
       : P.coverFx === 'edit'
       ? `<figure class="pj-media pj-cover is-in fx-edit" style="margin:var(--tgap) 0 0">${PR_HTML()}</figure>`
       : P.coverFx === 'scrap'
-      ? `<figure class="pj-media pj-cover is-in fx-scrap" style="margin:var(--tgap) 0 0">${SQ_HTML(P)}</figure>`
+      ? `<figure class="pj-media pj-cover is-in fx-scrap" style="margin:var(--tgap) 0 0">${SW_HTML(P)}</figure>`
       : P.coverMedia
       ? `<figure class="pj-media pj-cover is-in" style="margin:var(--tgap) 0 0">${P.coverMedia.pair ? `<div class="pj-pair">${(Array.isArray(P.coverMedia.pair) ? P.coverMedia.pair : [{}, {}]).map((q) => ph({ ...P.coverMedia, ...q })).join('')}</div>` : ph(P.coverMedia)}<figcaption>${esc(P.coverMedia.cap)}</figcaption></figure>`
       : `<figure class="pj-media pj-cover is-in" style="margin:var(--tgap) 0 0">${ph({ kind: 'image', ar: '16/9' }, true)}<figcaption>Image de couverture — à remplacer</figcaption></figure>`;
@@ -4170,6 +4250,7 @@ a.vc__th{display:grid}
       if (m.rarity) return RR_HTML(m);
       if (m.vivante) return VV_HTML(m);
       if (m.site) return SV_HTML(m);
+      if (m.flyer) return SF_HTML(m);
       if (m.panel) return PN_HTML(m);
       if (m.trailer) return TR_HTML(m);
       if (m.monitor) return MO_HTML(m);
@@ -4215,7 +4296,8 @@ a.vc__th{display:grid}
     pjInner.querySelectorAll('.sx').forEach(initScratch);
     pjInner.querySelectorAll('[data-tr]').forEach(initTear);
     pjInner.querySelectorAll('[data-bm]').forEach(initBookmark);
-    pjInner.querySelectorAll('[data-sq]').forEach(initSq);
+    pjInner.querySelectorAll('[data-sw]').forEach(initSw);
+    pjInner.querySelectorAll('[data-sf]').forEach(initSf);
     pjInner.querySelectorAll('[data-tilt]').forEach(initTilt);
     pjInner.querySelectorAll('.skp').forEach(initSk);
     pjInner.querySelectorAll('[data-mo]').forEach(initMonitor);
@@ -5119,37 +5201,167 @@ a.vc__th{display:grid}
      puis on le retourne : au recto le club de pêche chic, au verso le message, et toute l'ambiance bascule d'un coup.
      data-st : 0 fermé · 1 ouvert · 2 sorti, recto · 3 sorti, verso (sombre). */
   const BM_CORD = '<svg class="bm__cord" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 112 C 30 80, 18 40, 38 14 C 48 2, 62 4, 66 18 C 72 40, 64 80, 52 110" fill="none" stroke="#8e3438" stroke-width="7" stroke-linecap="round"/><path d="M50 112 C 30 80, 18 40, 38 14 C 48 2, 62 4, 66 18 C 72 40, 64 80, 52 110" fill="none" stroke="#c0565b" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/></svg>';
-  /* ───────── SCRAP : couverture, téléphones, scrap à retourner, rareté, affiche vivante, site vitrine */
-  const SQ_HTML = (P) => `<div class="sq" data-sq><div class="sq__mark" aria-hidden="true"><span>SCRAP</span><i></i></div><p class="sq__tag">Ta ville en morceaux.</p>
-    ${P.cover.map((c, i) => `<img class="sq__c${c.m ? '' : ' is-dk'}" src="img/scrap/scrap-card-${c.k}-s.webp" alt="" draggable="false" decoding="async" style="--x:${c.x};--y:${c.y};--w:${c.w};--r:${c.r}deg;--mx:${c.m ? c.m[0] : c.x};--my:${c.m ? c.m[1] : c.y};--mw:${c.m ? c.m[2] : c.w};--mr:${c.m ? c.m[3] : c.r}deg;z-index:${i + 2}" data-d="${c.d || 1}">`).join('')}
-    <span class="sq__how">Attrapez les scraps, lancez-les.</span></div>`;
-  function initSq(el) {
-    const cards = [...el.querySelectorAll('.sq__c')], st = cards.map(() => ({ x: 0, y: 0, vx: 0, vy: 0 }));
-    let px = 0, py = 0, z = cards.length + 2, raf = 0;
-    const paint = () => cards.forEach((c, i) => { const d = +c.dataset.d, s = st[i]; c.style.transform = `translate(-50%,-50%) translate(${(s.x + px * d * 14).toFixed(1)}px,${(s.y + py * d * 10).toFixed(1)}px) rotate(var(--rr))`; });
-    const coarse = matchMedia('(hover:none)').matches;
-    if (!coarse && !reduce) el.addEventListener('pointermove', (e) => { if (el.querySelector('.is-drag')) return; const r = el.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - .5; py = (e.clientY - r.top) / r.height - .5; paint(); });
-    cards.forEach((c, i) => {
-      c.addEventListener('pointerdown', (e) => {
-        e.preventDefault(); c.setPointerCapture(e.pointerId); c.classList.add('is-drag'); c.style.zIndex = ++z; sfx.play('pick');
-        const s = st[i], x0 = e.clientX - s.x, y0 = e.clientY - s.y; let lx = e.clientX, ly = e.clientY, lt = performance.now();
-        s.vx = s.vy = 0; cancelAnimationFrame(raf);
-        const mv = (ev) => { const n = performance.now(), dt = Math.max(8, n - lt); s.vx = (ev.clientX - lx) / dt * 16; s.vy = (ev.clientY - ly) / dt * 16; lx = ev.clientX; ly = ev.clientY; lt = n; s.x = ev.clientX - x0; s.y = ev.clientY - y0; paint(); };
-        const up = () => {
-          c.removeEventListener('pointermove', mv); c.classList.remove('is-drag'); sfx.play('drop');
-          const glide = () => {
-            s.vx *= .92; s.vy *= .92; s.x += s.vx; s.y += s.vy; paint();
-            const r = el.getBoundingClientRect(), b = c.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
-            if ((cx < r.left + 20 && s.vx < 0) || (cx > r.right - 20 && s.vx > 0)) s.vx *= -.6;
-            if ((cy < r.top + 20 && s.vy < 0) || (cy > r.bottom - 20 && s.vy > 0)) s.vy *= -.6;
-            if (Math.abs(s.vx) + Math.abs(s.vy) > .3) raf = requestAnimationFrame(glide);
-          };
-          if (!reduce) raf = requestAnimationFrame(glide);
-        };
-        c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up, { once: true }); c.addEventListener('pointercancel', up, { once: true });
+  /* ───────── SCRAP, couverture : le mur. On vise une affiche, on clique, elle devient un scrap. */
+  const SW_AFF = (k) => `scrap/assets/affiches/${k}.jpg`;
+  const SW_NUM = { juicy: 14, viudas: 27, rexclub: 23, cuba: 9, colectivo: 6, osaka: 48, mexico: 37, maldeojo: 4, flea: 33, sonda: 64, fiasco: 52, scrt: 112, skeleton: 2, presence: 88 };
+  const swNum = (k) => SW_NUM[k] || ([...k].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 130) + 3;
+  const swRare = (n) => (n <= 5 ? 'mythique' : n <= 20 ? 'rare' : n <= 60 ? 'peu vue' : 'commune');
+  const swDate = () => { const d = new Date(), p = (v) => String(v).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${String(d.getFullYear()).slice(2)}`; };
+  const SW_HTML = (P) => `<div class="sw" data-sw>
+    <div class="sw__mur">${P.wall.map((s, i) => `<div class="sw__slot${s.m ? '' : ' is-dk'}" style="--x:${s.x};--y:${s.y};--w:${s.w};--r:${s.r}deg;--mx:${s.m ? s.m[0] : s.x};--my:${s.m ? s.m[1] : s.y};--mw:${s.m ? s.m[2] : s.w};--rb:${((i % 3) - 1) * 4 + 2}deg;--bx:${i % 2 ? 6 : -6}%;--by:${i % 3 ? -4 : 3}%;z-index:${(i * 7) % 13 + 1}">
+        <span class="sw__colle"></span>
+        <img class="sw__p sw__p--b" src="${SW_AFF(s.b)}" data-k="${s.b}" alt="" draggable="false" decoding="async">
+        <img class="sw__p sw__p--f" src="${SW_AFF(s.f)}" data-k="${s.f}" alt="" draggable="false" decoding="async">
+      </div>`).join('')}</div>
+    <div class="sw__vis" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="sw__lbl">vise une affiche</span></div>
+    <div class="sw__flash"></div>
+    <div class="sw__hud"><span class="sw__logo">SCRAP<i></i></span><span class="sw__loc">Belleville · Paris 20e</span></div>
+    <p class="sw__hint">Vise une affiche, clique pour la capturer.</p>
+    <button type="button" class="sw__reset" hidden>recoller le mur</button>
+    <div class="sw__col"><span class="sw__stack"></span><span class="sw__n"><b>0</b> scrap</span></div>
+  </div>`;
+  function initSw(el) {
+    const vis = el.querySelector('.sw__vis'), lbl = el.querySelector('.sw__lbl'), flash = el.querySelector('.sw__flash');
+    const stack = el.querySelector('.sw__stack'), nEl = el.querySelector('.sw__n'), reset = el.querySelector('.sw__reset');
+    const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    if (!fine) el.querySelector('.sw__hint').textContent = 'Touche une affiche pour la capturer.';
+    const cur = { x: 0, y: 0, w: 70, h: 90, r: 0 }, tgt = { ...cur };
+    let lock = null, inside = false, count = 0, raf = 0, busy = false;
+    const live = (img) => {
+      if (!img || img.classList.contains('is-gone')) return null;
+      if (img.classList.contains('sw__p--b')) { const f = img.parentNode.querySelector('.sw__p--f'); if (!f.classList.contains('is-gone')) return f; }
+      return img;
+    };
+    const geo = (img) => {
+      const r = el.getBoundingClientRect(), b = img.getBoundingClientRect(), slot = img.parentNode, cs = getComputedStyle(slot);
+      const rot = parseFloat(cs.getPropertyValue('--r')) + (img.classList.contains('sw__p--b') ? parseFloat(cs.getPropertyValue('--rb')) : 0);
+      return { x: b.left + b.width / 2 - r.left, y: b.top + b.height / 2 - r.top, w: img.offsetWidth + 16, h: img.offsetHeight + 16, r: rot };
+    };
+    const aim = (img) => {
+      lock = img;
+      if (img) {
+        Object.assign(tgt, geo(img));
+        const n = swNum(img.dataset.k);
+        lbl.textContent = `N° ${String(n).padStart(3, '0')} · ${swRare(n)}`;
+      } else lbl.textContent = 'vise une affiche';
+      vis.classList.toggle('is-lock', !!img);
+    };
+    const loop = () => {
+      const k = reduce ? 1 : .24;
+      for (const p of ['x', 'y', 'w', 'h', 'r']) cur[p] += (tgt[p] - cur[p]) * k;
+      vis.style.width = cur.w.toFixed(1) + 'px'; vis.style.height = cur.h.toFixed(1) + 'px';
+      vis.style.transform = `translate(${(cur.x - cur.w / 2).toFixed(1)}px,${(cur.y - cur.h / 2).toFixed(1)}px) rotate(${cur.r.toFixed(2)}deg)`;
+      raf = inside || Math.abs(tgt.x - cur.x) + Math.abs(tgt.w - cur.w) > .4 ? requestAnimationFrame(loop) : 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    if (fine) {
+      el.addEventListener('pointerenter', () => { inside = true; el.classList.add('is-in'); kick(); });
+      el.addEventListener('pointerleave', () => { inside = false; el.classList.remove('is-in'); aim(null); });
+      el.addEventListener('pointermove', (e) => {
+        const img = live(e.target.closest('.sw__p'));
+        if (img !== lock) { aim(img); if (img) sfx.play('tick', .4); }
+        if (!img) { const r = el.getBoundingClientRect(); Object.assign(tgt, { x: e.clientX - r.left, y: e.clientY - r.top, w: 70, h: 90, r: 0 }); }
+        kick();
       });
+    }
+    const capture = (img) => {
+      busy = true;
+      const g = geo(img), k = img.dataset.k, n = swNum(k);
+      sfx.play('click');
+      vis.classList.remove('is-snap'); void vis.offsetWidth; vis.classList.add('is-snap');
+      flash.classList.remove('is-on'); void flash.offsetWidth; flash.classList.add('is-on');
+      // l'affiche se décolle et file dans la collection
+      const fly = document.createElement('img');
+      fly.className = 'sw__fly'; fly.src = img.src; fly.alt = '';
+      const w = img.offsetWidth, h = img.offsetHeight;
+      Object.assign(fly.style, { width: w + 'px', height: h + 'px' });
+      el.appendChild(fly);
+      img.classList.add('is-gone');
+      const r = el.getBoundingClientRect(), sb = stack.getBoundingClientRect();
+      const tx = sb.left + sb.width / 2 - r.left - w / 2, ty = sb.top + sb.height / 2 - r.top - h / 2;
+      const x0 = g.x - w / 2, y0 = g.y - h / 2;
+      const anim = fly.animate([
+        { transform: `translate(${x0}px,${y0}px) rotate(${g.r}deg) scale(1)` },
+        { transform: `translate(${x0}px,${y0 - 30}px) rotate(${g.r - 6}deg) scale(1.08)`, offset: .25 },
+        { transform: `translate(${tx}px,${ty}px) rotate(-10deg) scale(${(sb.height / h).toFixed(3)})` }
+      ], { duration: reduce ? 1 : 820, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
+      anim.onfinish = () => {
+        fly.remove();
+        const t = document.createElement('img'); t.src = img.src; t.alt = ''; t.style.setProperty('--t', ((count % 3) - 1) * 9 + 'deg');
+        stack.appendChild(t); while (stack.children.length > 3) stack.firstChild.remove();
+        count++; nEl.innerHTML = `<b>${count}</b> scrap${count > 1 ? 's' : ''}`;
+        nEl.parentNode.classList.remove('is-bump'); void nEl.offsetWidth; nEl.parentNode.classList.add('is-bump');
+        sfx.play('drop', .6); reset.hidden = false; busy = false;
+      };
+      // le tampon, posé là où était l'affiche
+      const st = document.createElement('div');
+      st.className = 'sw__stamp';
+      st.innerHTML = `<b>SCRAP N° ${String(n).padStart(3, '0')}</b><span>Paris 20e · ${swDate()}</span><em>${swRare(n)}</em>`;
+      st.style.left = g.x + 'px'; st.style.top = g.y + 'px';
+      el.appendChild(st); setTimeout(() => st.remove(), 1700);
+      const slot = img.parentNode;
+      if (slot.querySelectorAll('.sw__p.is-gone').length === 2) slot.classList.add('is-bare');
+      // la prochaine affiche sous le viseur
+      setTimeout(() => { if (lock === img) aim(live(slot.querySelector('.sw__p--b'))); kick(); }, 60);
+      if (![...el.querySelectorAll('.sw__slot')].some((s) => s.offsetParent && !s.classList.contains('is-bare'))) setTimeout(recolle, 1800);
+    };
+    const recolle = () => {
+      el.querySelectorAll('.sw__slot').forEach((s, i) => { s.classList.remove('is-bare'); s.querySelectorAll('.sw__p').forEach((p) => { p.classList.remove('is-gone'); p.style.animationDelay = (i * 40) + 'ms'; p.classList.remove('is-paste'); void p.offsetWidth; p.classList.add('is-paste'); }); });
+      sfx.play('paste'); reset.hidden = true; aim(null);
+    };
+    el.addEventListener('click', (e) => {
+      if (e.target === reset) return recolle();
+      const img = live(e.target.closest('.sw__p'));
+      if (!img || busy) return;
+      if (fine) return capture(img);
+      // au doigt : le viseur se pose d'abord sur l'affiche, puis capture
+      const r = el.getBoundingClientRect();
+      Object.assign(cur, { x: e.clientX - r.left, y: e.clientY - r.top, w: 70, h: 90, r: 0 });
+      el.classList.add('is-in'); inside = true; aim(img); kick(); busy = true;
+      setTimeout(() => { capture(img); setTimeout(() => { inside = false; el.classList.remove('is-in'); aim(null); }, 500); }, 320);
     });
-    paint();
+  }
+
+  /* ───────── SCRAP, fin : l'affichette au mur, son QR code et ses languettes à arracher */
+  const SF_QR = `<svg class="sf__qrc" viewBox="-2 -2 37 37" aria-hidden="true"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><path d="M0 0h7v1h-7zM11 0h3v1h-3zM16 0h1v1h-1zM19 0h5v1h-5zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM13 1h3v1h-3zM17 1h2v1h-2zM20 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h2v1h-2zM13 2h1v1h-1zM15 2h2v1h-2zM20 2h3v1h-3zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM14 3h4v1h-4zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM12 4h2v1h-2zM15 4h1v1h-1zM18 4h4v1h-4zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM15 5h4v1h-4zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM18 7h2v1h-2zM21 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h1v1h-1zM12 8h6v1h-6zM22 8h3v1h-3zM26 8h5v1h-5zM1 9h2v1h-2zM5 9h1v1h-1zM7 9h2v1h-2zM11 9h1v1h-1zM14 9h1v1h-1zM16 9h2v1h-2zM19 9h3v1h-3zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM5 10h3v1h-3zM11 10h1v1h-1zM15 10h2v1h-2zM18 10h1v1h-1zM21 10h2v1h-2zM24 10h1v1h-1zM28 10h1v1h-1zM30 10h2v1h-2zM1 11h3v1h-3zM5 11h1v1h-1zM7 11h1v1h-1zM11 11h2v1h-2zM14 11h2v1h-2zM19 11h4v1h-4zM28 11h3v1h-3zM32 11h1v1h-1zM0 12h11v1h-11zM12 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM24 12h2v1h-2zM28 12h2v1h-2zM31 12h2v1h-2zM1 13h1v1h-1zM3 13h3v1h-3zM10 13h3v1h-3zM14 13h3v1h-3zM19 13h2v1h-2zM23 13h1v1h-1zM26 13h1v1h-1zM31 13h2v1h-2zM1 14h2v1h-2zM5 14h7v1h-7zM13 14h2v1h-2zM17 14h2v1h-2zM20 14h2v1h-2zM25 14h3v1h-3zM29 14h3v1h-3zM0 15h5v1h-5zM8 15h3v1h-3zM12 15h2v1h-2zM16 15h1v1h-1zM20 15h2v1h-2zM25 15h6v1h-6zM0 16h1v1h-1zM3 16h4v1h-4zM8 16h1v1h-1zM11 16h2v1h-2zM17 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h2v1h-2zM32 16h1v1h-1zM1 17h1v1h-1zM3 17h2v1h-2zM7 17h5v1h-5zM13 17h2v1h-2zM16 17h1v1h-1zM18 17h3v1h-3zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM0 18h2v1h-2zM3 18h1v1h-1zM6 18h2v1h-2zM9 18h1v1h-1zM13 18h1v1h-1zM15 18h3v1h-3zM21 18h2v1h-2zM25 18h1v1h-1zM27 18h2v1h-2zM30 18h1v1h-1zM1 19h1v1h-1zM3 19h3v1h-3zM8 19h1v1h-1zM10 19h1v1h-1zM12 19h3v1h-3zM16 19h1v1h-1zM18 19h8v1h-8zM27 19h4v1h-4zM32 19h1v1h-1zM0 20h1v1h-1zM2 20h2v1h-2zM6 20h1v1h-1zM8 20h4v1h-4zM15 20h1v1h-1zM17 20h1v1h-1zM22 20h1v1h-1zM24 20h2v1h-2zM28 20h2v1h-2zM0 21h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM14 21h2v1h-2zM17 21h5v1h-5zM23 21h1v1h-1zM25 21h2v1h-2zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h4v1h-4zM15 22h1v1h-1zM17 22h1v1h-1zM20 22h2v1h-2zM25 22h2v1h-2zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM3 23h3v1h-3zM7 23h1v1h-1zM11 23h5v1h-5zM20 23h3v1h-3zM24 23h2v1h-2zM30 23h2v1h-2zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h4v1h-4zM11 24h1v1h-1zM13 24h3v1h-3zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h7v1h-7zM32 24h1v1h-1zM8 25h1v1h-1zM10 25h3v1h-3zM14 25h1v1h-1zM16 25h1v1h-1zM18 25h3v1h-3zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM12 26h1v1h-1zM14 26h2v1h-2zM20 26h2v1h-2zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM11 27h2v1h-2zM14 27h1v1h-1zM16 27h1v1h-1zM20 27h5v1h-5zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM17 28h2v1h-2zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h3v1h-3zM15 29h1v1h-1zM17 29h4v1h-4zM23 29h3v1h-3zM28 29h2v1h-2zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h6v1h-6zM20 30h1v1h-1zM23 30h5v1h-5zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM11 31h4v1h-4zM16 31h1v1h-1zM18 31h1v1h-1zM20 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h3v1h-3zM17 32h3v1h-3zM22 32h3v1h-3zM26 32h2v1h-2zM31 32h1v1h-1z" fill="#111"/></svg>`;
+  const SF_HTML = (m) => `<section class="sf ab-reveal"><div class="sf__txt"><h3 class="cr__h">${esc(m.title)}</h3>${m.paras.map((x) => `<p>${md(x)}</p>`).join('')}<a class="sv__go" href="${esc(m.href)}" target="_blank" rel="noopener">essayer le prototype <span>↗</span></a><p class="sf__pocket" aria-live="polite"></p></div>
+    <div class="sf__mur"><div class="sf__fly" data-sf data-href="${esc(m.href)}">
+      <i class="sf__tape sf__tape--l"></i><i class="sf__tape sf__tape--r"></i>
+      <div class="sf__top"><span class="sf__logo">SCRAP<i></i></span><span class="sf__kick">appli gratuite<br>Belleville · Paris 20e</span></div>
+      <p class="sf__h">Ta ville<br>en morceaux.</p>
+      <p class="sf__p">Capture les affiches de ton quartier. Complète tes collections. Sors.</p>
+      <div class="sf__qr">${SF_QR}<span>Scanne avec<br>ton téléphone,<br>ou arrache<br>un lien ↓</span></div>
+      <div class="sf__tabs">${Array.from({ length: 8 }, (_, i) => `<a class="sf__tab" href="${esc(m.href)}" target="_blank" rel="noopener" style="--i:${i}" draggable="false"><span>essayer scrap ↗</span></a>`).join('')}</div>
+    </div></div></section>`;
+  function initSf(fly) {
+    const pocket = fly.closest('.sf').querySelector('.sf__pocket'), href = fly.dataset.href;
+    let torn = 0;
+    fly.querySelectorAll('.sf__tab').forEach((tab) => {
+      let y0 = 0, x0 = 0, drag = false, moved = false, done = false;
+      tab.addEventListener('pointerdown', (e) => { if (done) return; drag = true; moved = false; y0 = e.clientY; x0 = e.clientX; tab.setPointerCapture(e.pointerId); tab.classList.add('is-pull'); });
+      tab.addEventListener('pointermove', (e) => {
+        if (!drag || done) return;
+        const dy = Math.max(0, e.clientY - y0), dx = e.clientX - x0;
+        if (dy + Math.abs(dx) > 6) moved = true;
+        tab.style.transform = `translateY(${(dy * .35).toFixed(1)}px) rotate(${Math.max(-14, Math.min(14, dx * .12)).toFixed(1)}deg)`;
+        if (dy > 70) rip(tab, dx);
+      });
+      const end = () => { if (!drag) return; drag = false; tab.classList.remove('is-pull'); if (!done) tab.style.transform = ''; };
+      tab.addEventListener('pointerup', end); tab.addEventListener('pointercancel', end);
+      tab.addEventListener('click', (e) => { if (moved || done) { e.preventDefault(); } });
+      const rip = (t, dx) => {
+        done = true; drag = false; torn++;
+        sfx.play('cut');
+        const b = t.getBoundingClientRect(), c = t.cloneNode(true);
+        c.className = 'sf__fall'; Object.assign(c.style, { left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px', transform: '' });
+        document.body.appendChild(c);
+        c.animate([{ transform: `rotate(${dx * .12}deg)` }, { transform: `translate(${dx * .8 + (Math.random() - .5) * 120}px, ${innerHeight * .6}px) rotate(${(Math.random() - .5) * 140}deg)`, opacity: 0 }],
+          { duration: 1100, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' }).onfinish = () => c.remove();
+        t.classList.add('is-torn'); t.style.transform = '';
+        pocket.innerHTML = `${torn > 1 ? `${torn} liens arrachés.` : 'Un lien dans la poche.'} <a href="${esc(href)}" target="_blank" rel="noopener">ouvrir le prototype ↗</a>`;
+        pocket.classList.remove('is-on'); void pocket.offsetWidth; pocket.classList.add('is-on');
+      };
+    });
   }
 
   /* Un téléphone : écran fixe, écran qui défile, ou une carte à incliner à la place */
