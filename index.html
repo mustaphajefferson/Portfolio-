@@ -348,7 +348,7 @@ body.is-mob #scene,body.is-mob .modes,body.is-mob .fx-btn,body.is-mob .fx,body.i
 .ab-me__right .ab-phrase{display:flex;flex-direction:column;gap:.75em;font-size:clamp(19px,1.85vw,31px);line-height:1.26;letter-spacing:-.025em;max-width:none}
 .ab-me__right .ab-phrase p{margin:0}
 .ab-phrase .w.k{font-weight:700;letter-spacing:-.03em}
-/* Portrait en particules (pas de photo) + mots-clés du profil qui s'écartent pour laisser passer une forme ou une photo */
+/* Portrait « scanné » en lignes horizontales (pas de photo) + mots-clés du profil qui s'écartent pour laisser passer une icône */
 /* mots-clés : le mot s'ouvre pour laisser passer une icône (ou une photo) */
 .kw-m{position:relative;display:inline-block;width:0;height:.84em;vertical-align:-.07em;overflow:hidden;border-radius:.08em;opacity:0;transition:width .8s var(--ease-io),margin .8s var(--ease-io),opacity .5s}
 .kw.is-seen .kw-m{width:var(--mw);margin:0 .07em;opacity:1}
@@ -357,12 +357,11 @@ body.is-mob #scene,body.is-mob .modes,body.is-mob .fx-btn,body.is-mob .fx,body.i
 .kw-m svg{color:var(--fg)}
 @media (prefers-reduced-motion: reduce){.kw-m{transition:none!important}}
 .ab-pp__box{position:relative;display:block;height:clamp(380px,calc(100vh - var(--top) - var(--bottom) - 200px),780px);height:clamp(380px,calc(100dvh - var(--top) - var(--bottom) - 200px),780px);width:auto;aspect-ratio:4/5;max-width:min(100%,46vw);
-  border-radius:16px;overflow:hidden;background:var(--fg);color:var(--bg);box-shadow:0 30px 60px -18px var(--shadow),0 0 0 1px var(--line-strong);
+  border-radius:16px;overflow:hidden;background:#fbf8ef;color:var(--coal);box-shadow:0 30px 60px -18px var(--shadow),0 0 0 1px var(--line-strong);
   touch-action:pan-y;cursor:crosshair;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease-out)}
 .ab-pp__box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ab-pp__box::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 110px rgba(0,0,0,.38)}
-.ab-pp__box::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,38%),color-mix(in srgb,var(--bg) 13%,transparent),transparent 46%);transition:background .2s}
-.ab-pp__l{position:absolute;z-index:2;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bg);opacity:.6;pointer-events:none}
+.ab-pp__box::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 90px rgba(60,50,30,.12)}
+.ab-pp__l{position:absolute;z-index:2;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--coal);opacity:.55;pointer-events:none}
 .ab-pp__l--tl{left:14px;top:12px}
 .ab-pp__l--bl{left:14px;bottom:12px;font-weight:500;letter-spacing:.02em;text-transform:none;font-size:12px}
 .ab-pp__l--br{right:14px;bottom:12px;font-variant-numeric:tabular-nums}
@@ -2020,10 +2019,10 @@ a.vc__th{display:grid}
     <section class="ab-me" id="abMe" aria-label="profil">
       <div class="ab-me__sticky">
         <div class="ab-me__left">
-          <figure class="ab-photo ab-pp" id="portrait" aria-label="Portrait d'Achille Valleur : une silhouette en particules">
+          <figure class="ab-photo ab-pp" id="portrait" aria-label="Portrait d'Achille Valleur : un buste scanné en lignes horizontales">
             <span class="ab-pp__box"><canvas id="ppCv" aria-hidden="true"></canvas>
               <span class="ab-pp__l ab-pp__l--tl" id="ppTag">portrait</span>
-              <span class="ab-pp__l ab-pp__l--tr" id="ppCnt">4:5</span>
+              <span class="ab-pp__l ab-pp__l--tr" id="ppCnt">scan</span>
               <span class="ab-pp__l ab-pp__l--bl" id="ppHint">bougez la souris · cliquez</span>
             </span>
           </figure>
@@ -6268,88 +6267,83 @@ a.vc__th{display:grid}
 </script>
 
 <script>
-/* ---------- Portrait en particules (3D) + mots-clés du profil ----------
-   Au repos : un buste en volume (crâne rasé, nez, arcades, oreilles, cou, épaules), fait de points posés sur sa surface,
-   éclairé par une lumière fixe : il tourne vers le curseur, la lumière glisse sur le volume.
-   Au scroll : certains mots s'ouvrent pour laisser passer une icône, et les particules dessinent la même forme. */
+/* ---------- Portrait « scanné » (3D en lignes horizontales) + mots-clés du profil ----------
+   Un buste en volume (crâne rasé, nez, arcades, oreilles, cou, épaules) rendu comme un scan :
+   des traits horizontaux, épais dans l'ombre, cassés dans la lumière. La forme reste floue.
+   Il tourne avec le scroll ; la souris fait glisser les lignes ; un clic = glitch.
+   Au scroll, certains mots s'ouvrent pour laisser passer une icône, et le scan dessine la même forme. */
 (() => {
   const cv = document.getElementById('ppCv'), phrase = document.getElementById('phrase');
   if (!cv || !phrase) return;
-  const ctx = cv.getContext('2d'), box = cv.parentElement, about = document.getElementById('about');
+  const ctx = cv.getContext('2d'), box = cv.parentElement, about = document.getElementById('about'), meSec = document.getElementById('abMe');
   const hint = document.getElementById('ppHint'), tag = document.getElementById('ppTag'), cnt = document.getElementById('ppCnt');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse = matchMedia('(hover: none), (pointer: coarse)').matches;
   if (coarse) hint.textContent = 'touchez le portrait';
-  const Q = coarse ? .55 : 1, W0 = 400, H0 = 500, MOUSE_R = 58;
+  const W0 = 400, H0 = 500, ROW = 10, CELL = 4, ROWS = H0 / ROW, COLS = W0 / CELL;
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const g2 = (x, y, sx, sy) => Math.exp(-(x * x) / sx - (y * y) / sy);
+  const hash = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 
   /* ===== Le buste en 3D (unités : 1 ≈ 105 px ; x à droite, y en haut, z vers nous) ===== */
-  const head = (u, v) => {             // u : tour de tête (0 = face), v : hauteur
+  const head = (u, v) => {
     const dx = Math.cos(v) * Math.sin(u), dy = Math.sin(v), dz = Math.cos(v) * Math.cos(u);
     let x = .74 * dx, y = .98 * dy, z = .86 * dz;
-    const jaw = smooth(-.2, -.98, y); x *= 1 - .34 * jaw; z *= 1 - .1 * jaw;   // mâchoire qui s'affine
+    if (dz < 0) z *= 1.08;                                                      // arrière du crâne
+    const jaw = smooth(-.2, -.98, y); x *= 1 - .34 * jaw; z *= 1 - .1 * jaw;
     const f = Math.max(0, dz) ** 2, ax = Math.abs(x);
     z += f * (
-      .13 * Math.exp(-(x * x) / (.008 + .022 * smooth(-.1, -.36, y))) * smooth(.14, -.02, y) * smooth(-.42, -.3, y) * (1 + 1.1 * smooth(-.02, -.3, y))   // nez
-      - .05 * g2(x, y + .38, .02, .002)                                                 // sous le nez
-      + .08 * g2(ax - .22, y - .14, .035, .004)                                          // arcades
-      - .16 * g2(ax - .25, y - .03, .014, .008)                                         // orbites
-      + .05 * g2(ax - .36, y + .14, .016, .02)                                          // pommettes
-      + .045 * g2(x, y + .5, .025, .0025) - .035 * g2(x, y + .565, .03, .0006)          // lèvres
-      + .06 * g2(x, y + .8, .03, .012)                                                  // menton
+      .14 * Math.exp(-(x * x) / (.008 + .022 * smooth(-.1, -.36, y))) * smooth(.14, -.02, y) * smooth(-.42, -.3, y) * (1 + 1.1 * smooth(-.02, -.3, y))   // nez
+      - .05 * g2(x, y + .38, .02, .002)
+      + .08 * g2(ax - .22, y - .14, .035, .004)                                 // arcades
+      - .16 * g2(ax - .25, y - .03, .014, .008)                                 // orbites
+      + .05 * g2(ax - .36, y + .14, .016, .02)                                  // pommettes
+      + .045 * g2(x, y + .5, .025, .0025) - .035 * g2(x, y + .565, .03, .0006)  // lèvres
+      + .06 * g2(x, y + .8, .03, .012)                                          // menton
     );
     return [x, y, z];
   };
-  const ear = (u, v, s) => {           // coque aplatie, collée sur le côté
+  const ear = (u, v, s) => {
     const dx = Math.cos(v) * Math.sin(u), dy = Math.sin(v), dz = Math.cos(v) * Math.cos(u);
     return [s * (.74 + .07 * Math.abs(dx)), -.02 + .21 * dy, -.06 + .13 * dz];
   };
   const neck = (u, v) => [.3 * Math.sin(u), v, -.1 + .32 * Math.cos(u)];
-  const torso = (u, v) => {            // v de -1.1 à -3.1 : trapèzes en pente, épaules arrondies, poitrine
+  const torso = (u, v) => {
     const sh = smooth(-1.12, -1.7, v), W = .3 + 1.3 * sh + .08 * smooth(-1.7, -2.2, v), D = .3 + .28 * sh;
     const su = Math.sin(u), cu = Math.cos(u);
     return [W * su, v - .1 * Math.abs(su) * sh, -.14 + D * cu];
   };
+  const PI = Math.PI, Q = coarse ? .6 : 1;
   const PARTS = [
-    { f: head, n: 5600, u: [-2.4, 2.4], v: [-1.45, 1.57], mode: 'sphere', turn: 1 },
-    { f: (u, v) => ear(u, v, -1), n: 240, u: [-3.14, 3.14], v: [-1.5, 1.5], mode: 'sphere', turn: 1 },
-    { f: (u, v) => ear(u, v, 1), n: 240, u: [-3.14, 3.14], v: [-1.5, 1.5], mode: 'sphere', turn: 1 },
-    { f: neck, n: 650, u: [-2, 2], v: [-1.25, -.6], turn: .75 },
-    { f: torso, n: 3200, u: [-2.2, 2.2], v: [-3.15, -1.12], turn: .3 }
+    { f: head, n: 9000, u: [-PI, PI], v: [-1.45, 1.57], turn: 1 },
+    { f: (u, v) => ear(u, v, -1), n: 260, u: [-PI, PI], v: [-1.5, 1.5], turn: 1 },
+    { f: (u, v) => ear(u, v, 1), n: 260, u: [-PI, PI], v: [-1.5, 1.5], turn: 1 },
+    { f: neck, n: 900, u: [-PI, PI], v: [-1.25, -.6], turn: .85 },
+    { f: torso, n: 5200, u: [-PI, PI], v: [-3.15, -1.12], turn: .55 }
   ];
   const PTS = [];
   PARTS.forEach((pt) => {
     const n = Math.round(pt.n * Q), e = 1e-3, cand = [];
-    // candidats en grand nombre, puis tirage selon l'aire réelle : le nez, les arcades reçoivent autant de points que le reste
-    for (let i = 0; i < n * 5; i++) {
-      const u = pt.u[0] + Math.random() * (pt.u[1] - pt.u[0]);
-      const v = pt.v[0] + Math.random() * (pt.v[1] - pt.v[0]);
+    for (let i = 0; i < n * 4; i++) {
+      const u = pt.u[0] + Math.random() * (pt.u[1] - pt.u[0]), v = pt.v[0] + Math.random() * (pt.v[1] - pt.v[0]);
       const p = pt.f(u, v), a = pt.f(u + e, v), b = pt.f(u, v + e);
       const t1 = [a[0] - p[0], a[1] - p[1], a[2] - p[2]], t2 = [b[0] - p[0], b[1] - p[1], b[2] - p[2]];
       let nx = t1[1] * t2[2] - t1[2] * t2[1], ny = t1[2] * t2[0] - t1[0] * t2[2], nz = t1[0] * t2[1] - t1[1] * t2[0];
       const l = Math.hypot(nx, ny, nz) || 1e-12; nx /= l; ny /= l; nz /= l;
-      if (nx * p[0] + ny * p[1] + nz * (p[2] + .1) < 0) { nx = -nx; ny = -ny; nz = -nz; }   // normale vers l'extérieur
+      if (nx * p[0] + ny * (p[1] - (p[1] < -.6 ? p[1] : 0)) + nz * (p[2] + .1) < 0) { nx = -nx; ny = -ny; nz = -nz; }
       cand.push([p, nx, ny, nz, l]);
     }
-    const tot = cand.reduce((acc, c) => acc + c[4], 0);
-    let acc = 0, k = 0; const step = tot / n, start = Math.random() * step;
+    const tot = cand.reduce((s, c) => s + c[4], 0), step = tot / n;   // tirage selon l'aire réelle
+    let acc = 0, k = 0; const start = Math.random() * step;
     for (const c of cand) {
       acc += c[4];
-      while (k < n && start + k * step < acc) {
-        k++;
-        const [p, nx, ny, nz] = c, j = () => (Math.random() - .5) * .012;
-      PTS.push({ x: p[0] + j(), y: p[1] + j(), z: p[2] + j(), nx, ny, nz, turn: pt.turn, fade: 1 - smooth(-2.5, -3.1, p[1]), th: Math.random() ** .85 });
-      }
+      while (k < n && start + k * step < acc) { k++; const [p, nx, ny, nz] = c; PTS.push({ x: p[0], y: p[1], z: p[2], nx, ny, nz, turn: pt.turn, fade: 1 - smooth(-2.45, -3.1, p[1]) }); }
     }
   });
-  const N = PTS.length;
   const UNIT = 108, CX = 200, CY = 165, FOCAL = 5;
   const LIGHT = (() => { const l = [-.62, .42, .66], m = Math.hypot(...l); return l.map((c) => c / m); })();
-  PTS.forEach((q) => { q.k = q.x * UNIT + (Math.random() - .5) * 60; });
-  const meOrder = PTS.map((q, i) => i).sort((a, b) => PTS[a].k - PTS[b].k);   // pour l'appariement avec les formes
 
-  /* ===== Formes (repère 400 × 500) : f = remplir, s = trait (w = épaisseur), x = découper, e = ellipse ===== */
+  /* ===== Formes des mots-clés (repère 400 × 500) : f = remplir, s = trait (w = épaisseur), x = découper, e = ellipse ===== */
   const rot = (deg, cx, cy) => new DOMMatrix().translate(cx, cy).rotate(deg).translate(-cx, -cy);
   const ARM = rot(-14, 85, 172);
   const SHAPES = {
@@ -6362,24 +6356,24 @@ a.vc__th{display:grid}
       { t: 'xs', d: 'M112 262H288M112 304H226M112 346H262', w: 6 }
     ],
     courbe: [
-      { t: 's', d: 'M70 440H340M70 440V90', w: 3 },
-      { t: 's', d: 'M90 400C210 400 190 130 310 130', w: 13 },
-      { t: 's', d: 'M90 400H190M310 130H210', w: 3 },
-      { t: 'e', cx: 190, cy: 400, rx: 10, ry: 10 }, { t: 'e', cx: 210, cy: 130, rx: 10, ry: 10 },
-      { t: 'f', d: 'M90 376L114 400L90 424L66 400Z' }, { t: 'f', d: 'M310 106L334 130L310 154L286 130Z' }
+      { t: 's', d: 'M70 440H340M70 440V90', w: 4 },
+      { t: 's', d: 'M90 400C210 400 190 130 310 130', w: 22 },
+      { t: 's', d: 'M90 400H190M310 130H210', w: 5 },
+      { t: 'e', cx: 190, cy: 400, rx: 13, ry: 13 }, { t: 'e', cx: 210, cy: 130, rx: 13, ry: 13 },
+      { t: 'f', d: 'M90 372L118 400L90 428L62 400Z' }, { t: 'f', d: 'M310 102L338 130L310 158L282 130Z' }
     ],
     ampoule: [
       { t: 'f', d: 'M200 96C266 96 314 144 314 208C314 256 288 280 268 308C256 326 252 338 252 356H148C148 338 144 326 132 308C112 280 86 256 86 208C86 144 134 96 200 96Z' },
-      { t: 'xs', d: 'M178 356V272L190 248L200 272L210 248L222 272V356', w: 6 },
+      { t: 'xs', d: 'M178 356V272L190 248L200 272L210 248L222 272V356', w: 8 },
       { t: 'f', d: 'M152 368H248V386H152ZM158 396H242V414H158ZM172 424H228Q224 446 200 446Q176 446 172 424Z' },
-      { t: 's', d: 'M200 70V40M110 104L90 84M290 104L310 84M68 196H40M332 196H360', w: 8 }
+      { t: 's', d: 'M200 70V40M110 104L90 84M290 104L310 84M68 196H40M332 196H360', w: 10 }
     ]
   };
   const apply = (c, op) => {
     c.save(); if (op.m) c.setTransform(c.getTransform().multiply(op.m));
     c.globalCompositeOperation = op.t[0] === 'x' ? 'destination-out' : 'source-over';
     let p;
-    if (op.t === 'e') { p = new Path2D(); p.ellipse(op.cx, op.cy, op.rx, op.ry, (op.r || 0) * Math.PI / 180, 0, Math.PI * 2); } else p = new Path2D(op.d);
+    if (op.t === 'e') { p = new Path2D(); p.ellipse(op.cx, op.cy, op.rx, op.ry, (op.r || 0) * PI / 180, 0, PI * 2); } else p = new Path2D(op.d);
     if (op.t === 's' || op.t === 'xs') { c.lineWidth = op.w; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(p); } else c.fill(p);
     c.restore();
   };
@@ -6387,25 +6381,23 @@ a.vc__th{display:grid}
     const el = ops.map((op) => {
       const col = op.t[0] === 'x' ? '#000' : '#fff', tr = op.m ? ` transform="matrix(${[op.m.a, op.m.b, op.m.c, op.m.d, op.m.e, op.m.f].join(' ')})"` : '';
       if (op.t === 'e') return `<ellipse cx="${op.cx}" cy="${op.cy}" rx="${op.rx}" ry="${op.ry}" transform="rotate(${op.r || 0} ${op.cx} ${op.cy})" fill="${col}"/>`;
-      if (op.t === 's' || op.t === 'xs') return `<path d="${op.d}" fill="none" stroke="${col}" stroke-width="${op.w * 1.6}" stroke-linecap="round" stroke-linejoin="round"${tr}/>`;
+      if (op.t === 's' || op.t === 'xs') return `<path d="${op.d}" fill="none" stroke="${col}" stroke-width="${op.w * 1.4}" stroke-linecap="round" stroke-linejoin="round"${tr}/>`;
       return `<path d="${op.d}" fill="${col}"${tr}/>`;
     }).join('');
     const id = 'ppm' + Math.random().toString(36).slice(2, 7);
     return `<svg viewBox="50 34 300 446" aria-hidden="true"><mask id="${id}">${el}</mask><rect x="0" y="0" width="400" height="500" fill="currentColor" mask="url(#${id})"/></svg>`;
   };
-  /* points d'une forme, avec un peu d'épaisseur pour tourner en 3D elle aussi */
-  const shapeSet = (ops) => {
+  /* une forme → grille d'encre (couverture de chaque case) */
+  const shapeGrid = (ops) => {
     const o = document.createElement('canvas'); o.width = W0; o.height = H0;
     const c = o.getContext('2d', { willReadFrequently: true }); c.fillStyle = '#fff'; c.strokeStyle = '#fff'; ops.forEach((op) => apply(c, op));
-    const d = c.getImageData(0, 0, W0, H0).data, A = (x, y) => x >= 0 && y >= 0 && x < W0 && y < H0 && d[(y * W0 + x) * 4 + 3] > 127;
-    const cand = []; for (let i = 0; i < W0 * H0; i++) if (d[i * 4 + 3] > 127) cand.push(i);
-    const pts = []; let guard = 0;
-    while (pts.length < N && guard++ < 3e6) {
-      const i = cand[(Math.random() * cand.length) | 0], x = i % W0, y = (i / W0) | 0;
-      const edge = !A(x - 2, y) || !A(x + 2, y) || !A(x, y - 2) || !A(x, y + 2);
-      if (Math.random() < (edge ? 1 : .36)) pts.push({ x: x + Math.random(), y: y + Math.random(), z: (Math.random() - .5) * 26, a: edge ? 1 : .6, k: x + (Math.random() - .5) * 60 });
+    const d = c.getImageData(0, 0, W0, H0).data, G = new Float32Array(ROWS * COLS);
+    for (let r = 0; r < ROWS; r++) for (let q = 0; q < COLS; q++) {
+      let s = 0;
+      for (let y = r * ROW; y < r * ROW + ROW; y++) for (let x = q * CELL; x < q * CELL + CELL; x++) s += d[(y * W0 + x) * 4 + 3];
+      G[r * COLS + q] = Math.min(1, (s / (ROW * CELL * 255)) * 1.4) ** .8;
     }
-    return pts.sort((a, b) => a.k - b.k);
+    return G;
   };
 
   /* ===== Mots-clés (les autres arriveront avec leurs visuels) ===== */
@@ -6435,142 +6427,142 @@ a.vc__th{display:grid}
   });
   const KWS = KW.filter((k) => k.el);
 
-  /* tête de lecture du texte : sur ordinateur, elle marque un temps sur chaque mot-clé */
   window.ppHead = (wp, mobile, n) => {
     if (mobile || !KWS.length) return wp * (n + 3);
     const p = wp / 1.08, A = [[0, 0], ...KWS.map((k, j) => [.14 + j * (.62 / Math.max(1, KWS.length - 1)), k.end + 1.3]), [.97, n + 3]];
     for (let j = 1; j < A.length; j++) if (p <= A[j][0]) { const [p0, h0] = A[j - 1], [p1, h1] = A[j]; return h0 + (h1 - h0) * (p - p0) / (p1 - p0); }
     return n + 3;
   };
-  let step = -1, SETS = null;
+  let step = -1;
   window.ppStep = (head) => {
     let s = -1;
     KWS.forEach((k, j) => { const seen = head >= k.end + .6; k.el.classList.toggle('is-seen', seen); if (seen && head < k.end + 9) s = j; });
-    setStep(s);
-  };
-  const setStep = (s) => {
     if (s === step) return;
     step = s;
     tag.textContent = s < 0 ? 'portrait' : KWS[s].label;
-    cnt.textContent = s < 0 ? '4:5' : `0${s + 1} / 0${KWS.length}`;
-    if (!P.length) return;
-    const now = performance.now() / 1000;
-    P.forEach((p) => { p.go = now + (reduce ? 0 : Math.random() * .3 + (p.y / H0) * .25); p.kick = true; });
+    cnt.textContent = s < 0 ? 'scan' : `0${s + 1} / 0${KWS.length}`;
   };
 
-  /* ===== Particules ===== */
-  const P = [];
-  const init = () => {
-    SETS = {}; for (const k in SHAPES) SETS[k] = shapeSet(SHAPES[k]);
-    for (let j = 0; j < N; j++) {
-      const i = meOrder[j];
-      P.push({ me: PTS[i], j, x: W0 / 2 + (Math.random() - .5) * 400, y: H0 / 2 + (Math.random() - .5) * 500, vx: 0, vy: 0, cur: -1, go: 0, kick: false, ph: Math.random() * 6.28, r: .8 + Math.random() * .4 });
-    }
-    const now = performance.now() / 1000; P.forEach((p) => { p.go = now; });
-  };
-
-  let W = 0, H = 0, S = 1, DPR = 1, fg = '#f8f3e3', card = '#252422', lightP = true;
-  const colors = () => {
-    fg = getComputedStyle(cv).color; card = getComputedStyle(box).backgroundColor;
-    lightP = getComputedStyle(document.documentElement).colorScheme !== 'dark';   // points clairs sur cadre sombre
-  };
+  /* ===== Rendu ===== */
+  let W = 0, H = 0, S = 1, DPR = 1, ink = '#252422';
   const resize = () => {
     const r = box.getBoundingClientRect(); if (!r.width) return;
     DPR = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; S = W / W0;
-    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); colors();
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); ink = getComputedStyle(box).color;
   };
   new ResizeObserver(resize).observe(box);
-  new MutationObserver(colors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  /* souris : le buste tourne vers le curseur, les points s'écartent ; clic = onde de choc */
-  const mouse = { x: -999, y: -999, in: false, gx: 0, gy: 0, tx: null, ty: 0 };
+  const D = new Float32Array(ROWS * COLS);        // ce qui est affiché (glisse vers la cible)
+  const T = new Float32Array(ROWS * COLS);        // cible : le buste ou une forme
+  const sumL = new Float32Array(ROWS * COLS), num = new Float32Array(ROWS * COLS);
+  const off = new Float32Array(ROWS), offV = new Float32Array(ROWS);   // décalage horizontal de chaque ligne
+  const rate = Float32Array.from({ length: ROWS }, (_, r) => .05 + .09 * hash(r, 7));
+  const TH = Float32Array.from({ length: ROWS * COLS }, (_, i) => .14 + .4 * hash(i % COLS * .37, (i / COLS) | 0));   // trame : casse les traits dans la lumière
+  const MIS = Float32Array.from({ length: ROWS }, (_, r) => (hash(r, 3) - .5) * 3);   // léger défaut de calage, comme un scan
+  let GRIDS = null;
+
+  const bust = (yaw, pitch) => {
+    sumL.fill(0); num.fill(0);
+    for (const q of PTS) {
+      const a = yaw * q.turn, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(pitch * q.turn), sb = Math.sin(pitch * q.turn);
+      const nz0 = -q.nx * sa + q.nz * ca, nz = q.ny * sb + nz0 * cb;
+      if (nz < .02) continue;                                   // face cachée
+      let x = q.x * ca + q.z * sa, z = -q.x * sa + q.z * ca;
+      const y = (q.y + .7) * cb - z * sb - .7; z = (q.y + .7) * sb + z * cb;
+      const nx = q.nx * ca + q.nz * sa, ny = q.ny * cb - nz0 * sb;
+      const persp = FOCAL / (FOCAL - z), X = CX + x * UNIT * persp, Y = CY - y * UNIT * persp;
+      const r = (Y / ROW) | 0, c = (X / CELL) | 0;
+      if (r < 0 || r >= ROWS || c < 0 || c >= COLS) continue;
+      const diff = Math.max(0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]);
+      const i = r * COLS + c; sumL[i] += (.25 + .75 * (1 - diff ** 1.2)) * q.fade; num[i]++;
+    }
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const i = r * COLS + c;
+      let v = num[i] ? sumL[i] / num[i] : 0;
+      if (!num[i] && c > 0 && c < COLS - 1 && num[i - 1] && num[i + 1]) v = (sumL[i - 1] / num[i - 1] + sumL[i + 1] / num[i + 1]) / 2;   // bouche les trous
+      T[i] = v;
+    }
+  };
+
+  /* souris : les lignes glissent sous le curseur ; clic = glitch */
+  const mouse = { x: -999, y: -999, px: null, in: false, gx: 0, gy: 0, tx: 0, ty: 0 };
   const toLocal = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / S, (e.clientY - r.top) / S]; };
   about.addEventListener('pointermove', (e) => {
-    const [x, y] = toLocal(e); mouse.x = x; mouse.y = y;
-    mouse.in = x > -40 && y > -40 && x < W0 + 40 && y < H0 + 40;
-    mouse.tx = Math.max(-1, Math.min(1, (e.clientX / innerWidth - .5) * 2.4)); mouse.ty = (e.clientY / innerHeight - .5) * 2;
-    if (x >= 0 && y >= 0 && x <= W0 && y <= H0) {
-      box.style.setProperty('--mx', `${x / W0 * 100}%`); box.style.setProperty('--my', `${y / H0 * 100}%`);
-      if (!reduce) { box.style.setProperty('--ry', `${(x / W0 - .5) * 8}deg`); box.style.setProperty('--rx', `${-(y / H0 - .5) * 8}deg`); }
-    }
-  });
-  box.addEventListener('pointerleave', () => {
-    mouse.in = false; mouse.x = mouse.y = -999; if (coarse) mouse.tx = null;
-    box.style.setProperty('--rx', '0deg'); box.style.setProperty('--ry', '0deg');
-  });
-  box.addEventListener('pointerdown', (e) => {
     const [x, y] = toLocal(e);
-    for (const p of P) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1; if (d < 180) { const f = (1 - d / 180) * 14; p.vx += dx / d * f; p.vy += dy / d * f; } }
+    mouse.in = x > -30 && y > -30 && x < W0 + 30 && y < H0 + 30;
+    if (mouse.in && mouse.px != null && !reduce) {
+      const vx = Math.max(-40, Math.min(40, x - mouse.px));
+      for (let r = 0; r < ROWS; r++) { const d = (r * ROW + ROW / 2 - y) / 46; offV[r] += vx * .55 * Math.exp(-d * d); }
+    }
+    mouse.px = x; mouse.x = x; mouse.y = y;
+    mouse.tx = (e.clientX / innerWidth - .5) * 2; mouse.ty = (e.clientY / innerHeight - .5) * 2;
   });
+  box.addEventListener('pointerleave', () => { mouse.in = false; mouse.px = null; });
+  box.addEventListener('pointerdown', () => { if (!reduce) for (let r = 0; r < ROWS; r++) offV[r] += (hash(r, performance.now() % 97) - .5) * (hash(r, 5) > .55 ? 70 : 14); });
 
-  const B = [[], [], []];   // trois niveaux d'intensité
+  const scrollProg = () => {
+    const y = about.scrollTop;
+    if (window.innerWidth <= 760) return Math.min(1, y / Math.max(1, box.offsetHeight * 2.4));
+    const ms = meSec.firstElementChild;
+    return Math.min(1, Math.max(0, y / Math.max(1, meSec.offsetHeight - ms.offsetHeight - (parseFloat(getComputedStyle(meSec).paddingTop) || 0))));
+  };
+
+  let prog = 0;
   const frame = (now) => {
     requestAnimationFrame(frame);
     if (about.hidden || !W) return;
-    if (!P.length) init();
-    const r = box.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
+    const rb = box.getBoundingClientRect();
+    if (rb.bottom < 0 || rb.top > innerHeight) return;
+    if (!GRIDS) { GRIDS = {}; for (const k in SHAPES) GRIDS[k] = shapeGrid(SHAPES[k]); }
     const t = now / 1000;
-    const idle = reduce ? 0 : Math.sin(t * .35) * .45;
-    mouse.gx += ((mouse.tx ?? idle) - mouse.gx) * .045; mouse.gy += ((mouse.tx == null ? 0 : mouse.ty) - mouse.gy) * .045;
-    const breathe = reduce ? 0 : Math.sin(t * 1.3) * .012;
+    prog += (scrollProg() - prog) * .08;
+    mouse.gx += (mouse.tx - mouse.gx) * .05; mouse.gy += (mouse.ty - mouse.gy) * .05;
     hint.style.opacity = mouse.in || step >= 0 ? 0 : .6;
 
-    // rotation du buste (lacet + tangage), la tête tourne plus que les épaules
-    const yaw = .3 + mouse.gx * .5, pitch = -.06 - mouse.gy * .2;
-    const sYaw = mouse.gx * .5, sPitch = -mouse.gy * .25, scy = Math.cos(sYaw), ssy = Math.sin(sYaw), scp = Math.cos(sPitch), ssp = Math.sin(sPitch);
-    B[0].length = B[1].length = B[2].length = 0;
-    const R2 = MOUSE_R * MOUSE_R;
-    for (const p of P) {
-      if (p.go && t >= p.go) {
-        p.cur = step; p.go = 0;
-        if (p.kick && !reduce) { p.vx += (Math.random() - .5) * 9; p.vy += (Math.random() - .5) * 9 - 3; }
-        p.kick = false;
-      }
-      let X, Y, lum, size;
-      if (p.cur < 0 || !SETS) {
-        const q = p.me, a = yaw * q.turn, ca = Math.cos(a), sa = Math.sin(a), pb = pitch * q.turn, cb = Math.cos(pb), sb = Math.sin(pb);
-        const by = q.y + (q.y < -1.2 ? breathe * (q.y + 1.2) * -8 : 0);
-        // lacet autour de l'axe vertical, puis tangage autour du cou
-        let x = q.x * ca + q.z * sa, z = -q.x * sa + q.z * ca, y = by;
-        let y2 = (y + .7) * cb - z * sb - .7, z2 = (y + .7) * sb + z * cb; y = y2; z = z2;
-        let nx = q.nx * ca + q.nz * sa, nz = -q.nx * sa + q.nz * ca, ny = q.ny;
-        const ny2 = ny * cb - nz * sb; nz = ny * sb + nz * cb; ny = ny2;
-        const persp = FOCAL / (FOCAL - z);
-        X = CX + x * UNIT * persp; Y = CY - y * UNIT * persp;
-        const facing = nz;                                   // face visible ?
-        if (facing < -.15) { p.hide = true; } else p.hide = false;
-        const diff = Math.max(0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]);
-        const rim = (1 - Math.min(1, Math.abs(facing))) ** 3;
-        lum = lightP ? .02 + .98 * diff ** 2.3 : .95 - .9 * diff ** .9;
-        lum = Math.min(1, lum + .85 * rim) * q.fade;
-        if (lum < q.th) p.hide = true;                       // le volume se lit par la densité des points
-        size = (.75 + .7 * lum) * persp;
-      } else {
-        const set = SETS[KWS[p.cur].shape], q = set[p.j % set.length];
-        const dx = q.x - 200, dy = q.y - 260;
-        const x = dx * scy + q.z * ssy, z0 = -dx * ssy + q.z * scy, y = dy * scp - z0 * ssp, z = dy * ssp + z0 * scp;
-        const persp = 600 / (600 - z);
-        X = 200 + x * persp; Y = 260 + y * persp + (reduce ? 0 : Math.sin(t * .8) * 4);
-        lum = q.a; size = 1.25 * persp; p.hide = false;
-      }
-      if (!reduce) { X += Math.sin(t * 1.7 + p.ph) * .25; Y += Math.cos(t * 1.3 + p.ph) * .25; }
-      p.vx += (X - p.x) * .1; p.vy += (Y - p.y) * .1;
-      if (mouse.in) {
-        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-        if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = (1 - d / MOUSE_R) ** 2 * 5.5; p.vx += dx / d * f; p.vy += dy / d * f; size *= 1 + .8 * (1 - d / MOUSE_R); }
-      }
-      p.vx *= .8; p.vy *= .8; p.x += p.vx; p.y += p.vy;
-      if (p.hide || lum < .04) continue;
-      p.s = Math.max(1 / S, size * p.r);
-      B[lum > .66 ? 2 : lum > .33 ? 1 : 0].push(p);
+    // cible : le buste (qui tourne avec le scroll, un peu avec la souris) ou la forme du mot-clé
+    if (step < 0) bust(-.45 + prog * PI * 2 + mouse.gx * .18 + (reduce ? 0 : Math.sin(t * .4) * .05), -.05 - mouse.gy * .12);
+    else T.set(GRIDS[KWS[step].shape]);
+    for (let r = 0; r < ROWS; r++) {
+      const k = reduce ? 1 : rate[r];
+      for (let c = 0, i = r * COLS; c < COLS; c++, i++) D[i] += (T[i] - D[i]) * k;
+      offV[r] *= .86; off[r] += offV[r]; off[r] *= .9;          // les lignes reviennent en place
     }
 
+    // passage d'un faisceau de scan toutes les quelques secondes
+    const beam = reduce ? -99 : ((t * .22) % 1.6) * H0 * 1.1 - 40;
+
     ctx.setTransform(DPR * S, 0, 0, DPR * S, 0, 0);
-    ctx.globalAlpha = reduce ? 1 : .36; ctx.fillStyle = card; ctx.fillRect(0, 0, W0, H0);
-    ctx.fillStyle = fg;
-    [.3, .62, 1].forEach((a, i) => { ctx.globalAlpha = a; for (const p of B[i]) ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s); });
-    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, W0, H0);
+    ctx.fillStyle = ink;
+    for (let r = 0; r < ROWS; r++) {
+      const yc = r * ROW + ROW / 2, bd = (yc - beam) / 18, bk = Math.exp(-bd * bd);
+      const dx = off[r] + MIS[r] + bk * 6 * Math.sin(t * 40 + r);
+      let start = -1;
+      const tops = [], bots = [];
+      const flush = (end) => {
+        if (start < 0 || end - start < 2) { start = -1; tops.length = bots.length = 0; return; }   // pas de points isolés : des tirets
+        const n = tops.length, xa = start * CELL + CELL / 2 + dx, xb = (end - 1) * CELL + CELL / 2 + dx;
+        const ea = (bots[0] - tops[0]) * .6, eb = (bots[n - 1] - tops[n - 1]) * .6;   // bouts arrondis
+        ctx.beginPath();
+        ctx.moveTo(xa, tops[0]);
+        for (let j = 1; j < n; j++) ctx.lineTo(xa + j * CELL, tops[j]);
+        ctx.bezierCurveTo(xb + eb, tops[n - 1], xb + eb, bots[n - 1], xb, bots[n - 1]);
+        for (let j = n - 2; j >= 0; j--) ctx.lineTo(xa + j * CELL, bots[j]);
+        ctx.bezierCurveTo(xa - ea, bots[0], xa - ea, tops[0], xa, tops[0]);
+        ctx.fill();
+        start = -1; tops.length = bots.length = 0;
+      };
+      for (let c = 0; c < COLS; c++) {
+        const i = r * COLS + c, v = D[i];
+        if (v > TH[i]) {
+          if (start < 0) start = c;
+          const w = Math.min(ROW * .92, ROW * (.22 + .85 * v) * (1 + bk * .3)) / 2;
+          const n = (hash(c * .5, r) - .5) * 1.1;
+          tops.push(yc - w + n); bots.push(yc + w + n * .6);
+        } else flush(c);
+      }
+      flush(COLS);
+    }
   };
   requestAnimationFrame(frame);
 })();
