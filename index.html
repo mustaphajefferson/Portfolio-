@@ -2907,9 +2907,11 @@ a.vc__th{display:grid}
     themeBtn.setAttribute('aria-pressed', String(d));
     themeBtn.setAttribute('aria-label', d ? 'passer en mode jour' : 'passer en mode nuit');
     themeBtn.querySelector('.theme__lbl').textContent = d ? 'mode jour' : 'mode nuit';
-    if (themeMeta) themeMeta.content = d ? '#252422' : '#f8f3e3';
-    const c = d ? 0x252422 : 0xf8f3e3; cards.forEach((k) => k.mat.uniforms.uBg.value.setHex(c));
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || (d ? '#252422' : '#f8f3e3');
+    if (themeMeta) themeMeta.content = bg;
+    cards.forEach((k) => k.mat.uniforms.uBg.value.set(bg));
   };
+  window.avRepaint = paintTheme; /* utilisé par le testeur de palettes */
   function setTheme(dark, from) {
     const apply = () => {
       if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
@@ -6565,6 +6567,81 @@ a.vc__th{display:grid}
     }
   };
   requestAnimationFrame(frame);
+})();
+</script>
+
+<!-- ---------- TESTEUR DE PALETTES (outil de test, visible seulement avec ?palettes dans l'adresse) ---------- -->
+<style id="palCss">
+.pal{position:fixed;right:var(--right);bottom:calc(var(--bottom) + 56px);z-index:9;width:46px;height:46px;border-radius:50%;background:var(--pill);display:grid;place-items:center;transition:scale .3s var(--ease-out)}
+.pal[hidden]{display:none}
+.pal:hover{scale:1.08}.pal:active{scale:.94}
+.pal__dot{width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--p1) 0 25%,var(--p2) 0 50%,var(--p3) 0 75%,var(--p4) 0);box-shadow:0 0 0 1.5px var(--ink)}
+.pal-panel{position:fixed;right:var(--right);bottom:calc(var(--bottom) + 112px);z-index:9;width:250px;padding:8px;border-radius:18px;background:var(--pill);color:var(--ink);font:500 14px/1.2 var(--sans);box-shadow:0 18px 50px var(--shadow);opacity:0;translate:0 8px;pointer-events:none;transition:opacity .3s var(--ease-out),translate .4s var(--ease-out)}
+.pal-panel.is-open{opacity:1;translate:0 0;pointer-events:auto}
+.pal-panel p{margin:4px 8px 8px;font-size:12px;opacity:.6}
+.pal-panel button{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border-radius:11px;color:inherit;text-align:left;font:inherit}
+.pal-panel button:hover{background:var(--soft-strong)}
+.pal-panel button[aria-pressed="true"]{background:var(--soft-strong)}
+.pal-panel .sw{display:flex;flex:none;width:72px;height:22px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
+.pal-panel .sw i{flex:1}
+@media (max-width:700px){.pal{width:42px;height:42px;bottom:calc(var(--bottom) + 50px)}.pal-panel{bottom:calc(var(--bottom) + 100px)}}
+</style>
+<button class="pal ui ui--bottom" id="palBtn" type="button" aria-expanded="false" aria-controls="palPanel" aria-label="tester des palettes" style="--d:475ms" hidden><span class="pal__dot"></span></button>
+<div class="pal-panel" id="palPanel" role="dialog" aria-label="palettes"><p>palette (le mode nuit l'inverse)</p></div>
+<script>
+(() => {
+  /* Activation : ?palettes dans l'adresse (mémorisé sur ce navigateur) ; ?palettes=off pour retirer le bouton */
+  const q = new URLSearchParams(location.search).get('palettes');
+  try { if (q === 'off') localStorage.removeItem('av-pal-on'); else if (q !== null) localStorage.setItem('av-pal-on', '1'); } catch (e) {}
+  let on = false; try { on = localStorage.getItem('av-pal-on') === '1'; } catch (e) {}
+  if (!on) return;
+
+  /* bg = fond (mode jour), fg = texte (mode jour), ac = boutons/pastilles (facultatif) */
+  const PALS = [
+    { n: 'Original',       bg: '#f8f3e3', fg: '#252422' },
+    { n: 'Or & brun',      bg: '#aa8323', fg: '#301804' },
+    { n: 'Bleu onde',      bg: '#9bbafb', fg: '#154898' },
+    { n: 'Crème & rouge',  bg: '#f1cd89', fg: '#82000f', ac: '#b70016' },
+    { n: 'Rouge & crème',  bg: '#b70016', fg: '#f1cd89', ac: '#82000f' },
+    { n: 'Blanc & olive',  bg: '#ecefeb', fg: '#30351f', ac: '#656b40' },
+    { n: 'Sauge & olive',  bg: '#b2b484', fg: '#30351f', ac: '#6b564a' },
+    { n: 'Olive & sauge',  bg: '#30351f', fg: '#b2b484', ac: '#656b40' }
+  ];
+  const css = document.querySelector('style'), base = css.textContent;
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',');
+  const btn = document.getElementById('palBtn'), panel = document.getElementById('palPanel');
+  btn.hidden = false;
+
+  function apply(i) {
+    const P = PALS[i];
+    if (i === 0) css.textContent = base;
+    else {
+      const b = rgb(P.bg), f = rgb(P.fg);
+      css.textContent = base
+        .replace(/#f8f3e3/gi, P.bg).replace(/#252422/gi, P.fg)
+        .replace(/rgba\(248,\s*243,\s*227,/g, `rgba(${b},`)
+        .replace(/rgba\(37,\s*36,\s*34,/g, `rgba(${f},`)
+        .replace(/rgba\(0,\s*0,\s*0,/g, `rgba(${f},`)
+        + (P.ac ? `\n:root:not([data-theme="dark"]){--pill:${P.ac}}` : '');
+    }
+    const sw = [P.bg, P.fg, P.ac || P.fg, P.bg];
+    sw.forEach((c, k) => btn.style.setProperty(`--p${k + 1}`, c));
+    panel.querySelectorAll('button').forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
+    try { localStorage.setItem('av-pal', String(i)); } catch (e) {}
+    if (window.avRepaint) window.avRepaint();
+  }
+
+  panel.insertAdjacentHTML('beforeend', PALS.map((P) =>
+    `<button type="button"><span class="sw"><i style="background:${P.bg}"></i><i style="background:${P.fg}"></i>${P.ac ? `<i style="background:${P.ac}"></i>` : ''}</span>${P.n}</button>`).join(''));
+  panel.querySelectorAll('button').forEach((x, k) => x.addEventListener('click', () => apply(k)));
+
+  const open = (v) => { panel.classList.toggle('is-open', v); btn.setAttribute('aria-expanded', String(v)); };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); open(!panel.classList.contains('is-open')); });
+  document.addEventListener('click', (e) => { if (!panel.contains(e.target)) open(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
+
+  let saved = 0; try { saved = +localStorage.getItem('av-pal') || 0; } catch (e) {}
+  apply(saved < PALS.length ? saved : 0);
 })();
 </script>
 
